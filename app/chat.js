@@ -77,7 +77,7 @@ function tekenChat() {
   if (!chatBerichten.length) {
     const leeg = document.createElement("p");
     leeg.className = "gedempt chat-leeg";
-    leeg.textContent = "👋 Vraag, idee of gewoon iets kwijt? Stuur ons een bericht. We lezen alles en antwoorden zo snel mogelijk.";
+    leeg.textContent = "Vraag, idee of gewoon iets kwijt? Stuur ons een bericht. We lezen alles en antwoorden zo snel mogelijk.";
     lijst.appendChild(leeg);
     return;
   }
@@ -103,7 +103,7 @@ function tekenChat() {
     tekst.textContent = b.tekst;
     const tijd = document.createElement("span");
     tijd.className = "chat-tijd";
-    tijd.textContent = new Date(b.aangemaakt).toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit" }) + (b.wachtend ? " ⏳" : "");
+    tijd.textContent = new Date(b.aangemaakt).toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit" }) + (b.wachtend ? " · versturen…" : "");
     bel.append(tekst, tijd);
     lijst.appendChild(bel);
   });
@@ -131,7 +131,7 @@ chatEl("chat-formulier").addEventListener("submit", async (e) => {
   if (!tekst || !db || !gebruiker) return;
   chatEl("chat-fout").hidden = true;
 
-  // Meteen tonen (met ⏳), dan versturen
+  // Meteen tonen (als "versturen…"), dan versturen
   const tijdelijk = { id: "t" + Date.now(), van_admin: false, tekst, aangemaakt: new Date().toISOString(), wachtend: true };
   chatBerichten.push(tijdelijk);
   chatTekstveld.value = "";
@@ -148,7 +148,7 @@ chatEl("chat-formulier").addEventListener("submit", async (e) => {
     const fout = chatEl("chat-fout");
     fout.textContent = error.message.includes("te veel")
       ? "Even rustig aan: je stuurde veel berichten. Probeer het over een tijdje opnieuw."
-      : (navigator.onLine ? "Versturen lukte niet. Probeer het opnieuw." : "📴 Geen internet. Probeer het opnieuw als je online bent.");
+      : (navigator.onLine ? "Versturen lukte niet. Probeer het opnieuw." : "Geen internet. Probeer het opnieuw als je online bent.");
     fout.hidden = false;
   } else if (!chatBerichten.some(b => b.id === data.id)) {
     chatBerichten.push(data);
@@ -173,7 +173,7 @@ function startChat() {
           tekenChat();
           markeerChatGelezen();
         } else if (b.van_admin) {
-          toonToast("💬 Nieuw antwoord van MoveForPleasure!");
+          toonToast("Nieuw antwoord van MoveForPleasure");
         }
       })
     .subscribe((status) => {

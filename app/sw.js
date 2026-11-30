@@ -15,14 +15,14 @@
 // Nieuwe release? Verhoog VERSIE hier ÉN de ?v=… in index.html.
 // ============================================================
 
-const VERSIE = 37;
+const VERSIE = 38;
 const CACHE_NAAM = "sportlog-v" + VERSIE;
 const WACHTTIJD_MS = 4000;
 
 // De kern van de app, die we bij installatie meteen bewaren
 const KERN = [
   "./", "index.html", "manifest.json", "../config.js", "../icon.svg",
-  "style.css", "fouten.js", "data.js", "motivatie.js", "berichten.js", "profiel.js", "cardio.js",
+  "style.css", "fouten.js", "iconen.js", "data.js", "motivatie.js", "berichten.js", "profiel.js", "cardio.js",
   "planning.js", "agenda.js", "beweging.js", "app.js", "account.js", "chat.js", "onboarding.js", "herinneringen.js", "maatjes.js", "pro.js",
 ].map((pad) => (/\.(js|css)$/.test(pad) && !pad.startsWith("..") ? `${pad}?v=${VERSIE}` : pad));
 
@@ -55,7 +55,7 @@ const DAGEN = ["zo", "ma", "di", "wo", "do", "vr", "za"];
 self.addEventListener("push", (gebeurtenis) => {
   gebeurtenis.waitUntil((async () => {
     let titel = "MoveForPleasure";
-    let tekst = "Zin om even te bewegen? Elke minuut telt. 🧡";
+    let tekst = "Zin om even te bewegen? Elke minuut telt.";
     try {
       const cache = await caches.open(INSTELLINGEN);
       // 1. Ligt er een bericht klaar in de "brievenbus" van dit toestel?
@@ -80,7 +80,7 @@ self.addEventListener("push", (gebeurtenis) => {
       // 2. Anders: testmelding of herinnering uit je planning
       const test = await cache.match("test.json");
       if (test && (await test.json()).tot > Date.now()) {
-        titel = "🔔 Het werkt!";
+        titel = "Het werkt!";
         tekst = "Zo krijg je je herinneringen op dagen waarop je iets plande.";
         await cache.delete("test.json");
       } else {

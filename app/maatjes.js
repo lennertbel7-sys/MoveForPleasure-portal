@@ -48,7 +48,7 @@ function tekenMaatjes() {
     const knop = document.createElement("button");
     knop.type = "button";
     knop.className = "snel-knop maatje-uitnodig-groot";
-    knop.textContent = "👯 Nodig een beweegmaatje uit";
+    knop.innerHTML = ikoon("personen") + "Nodig een beweegmaatje uit";
     knop.onclick = nodigUit;
     leeg.appendChild(knop);
     lijst.appendChild(leeg);
@@ -81,7 +81,7 @@ function tekenMaatjes() {
     const stand = document.createElement("span");
     const aantal = (m.dagen || []).length;
     stand.className = "maatje-stand" + (aantal >= m.weekdoel ? " gehaald" : "");
-    stand.textContent = aantal >= m.weekdoel ? `🎉 ${aantal}/${m.weekdoel}` : `${aantal}/${m.weekdoel}`;
+    stand.textContent = aantal >= m.weekdoel ? `✓ ${aantal}/${m.weekdoel}` : `${aantal}/${m.weekdoel}`;
     kop.append(naam, stand);
 
     const bollen = document.createElement("div");
@@ -126,7 +126,7 @@ async function moedigAan(m, emoji, knop) {
   knop.disabled = true;
   const { error } = await db.rpc("stuur_aanmoediging", { naar: m.maatje, emoji });
   if (error) {
-    toonToast(error.message.includes("genoeg") ? `Je moedigde ${m.naam} vandaag al genoeg aan 🙂` : "Versturen lukte niet. Heb je internet?");
+    toonToast(error.message.includes("genoeg") ? `Je moedigde ${m.naam} vandaag al genoeg aan.` : "Versturen lukte niet. Heb je internet?");
   } else {
     m.aangemoedigd_vandaag++;
     toonToast(`${emoji} verstuurd naar ${m.naam}!`);
@@ -165,7 +165,7 @@ async function nodigUit() {
   const { data: code, error } = await db.rpc("maatje_uitnodiging_maken");
   if (error || !code) { toonToast("Uitnodigen lukte niet. Heb je internet?"); return; }
   const link = `${location.origin}/app/#maatje=${code}`;
-  const tekst = `Zin om samen te bewegen? Word mijn beweegmaatje in MoveForPleasure 🧡 We zien alleen op welke dagen de ander bewoog, en kunnen elkaar aanmoedigen.`;
+  const tekst = `Zin om samen te bewegen? Word mijn beweegmaatje in MoveForPleasure? We zien alleen op welke dagen de ander bewoog, en kunnen elkaar aanmoedigen.`;
   if (navigator.share) {
     try { await navigator.share({ title: "Word mijn beweegmaatje", text: tekst, url: link }); return; }
     catch (e) { if (e.name === "AbortError") return; }
@@ -177,7 +177,7 @@ async function nodigUit() {
 }
 mEl("maatje-uitnodigen").addEventListener("click", nodigUit);
 mEl("maatje-kopieer").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(mEl("maatje-link-tekst").value); toonToast("Link gekopieerd! Plak hem in een bericht 📋"); }
+  try { await navigator.clipboard.writeText(mEl("maatje-link-tekst").value); toonToast("Link gekopieerd. Plak hem in een bericht."); }
   catch { mEl("maatje-link-tekst").select(); }
 });
 
@@ -195,8 +195,8 @@ async function verwerkUitnodiging() {
   if (!info.geldig) {
     localStorage.removeItem(UITNODIGING_SLEUTEL);
     const reden = {
-      eigen: "Dat is je eigen uitnodiging. Stuur hem naar iemand anders 🙂",
-      "al maatjes": `Jij en ${info.naam} zijn al maatjes 👯`,
+      eigen: "Dat is je eigen uitnodiging. Stuur hem naar iemand anders.",
+      "al maatjes": `Jij en ${info.naam} zijn al maatjes.`,
       verlopen: `Deze uitnodiging is verlopen of al gebruikt. Vraag ${info.naam || "je maatje"} om een nieuwe link.`,
       onbekend: "Deze uitnodigingslink klopt niet.",
     }[info.reden];
@@ -220,7 +220,7 @@ mEl("maatje-ja").addEventListener("click", async () => {
     toonToast(error.message.includes("te veel") ? "Je hebt al 10 maatjes, het maximum." : "Dat lukte niet: de uitnodiging is misschien verlopen.");
     return;
   }
-  toonViering("👯", `Jij en ${data.naam} zijn maatjes!`, "Op Vandaag zie je nu hoe jullie week loopt. Stuur gerust een 👏 om elkaar aan te moedigen.");
+  toonViering("personen", `Jij en ${data.naam} zijn maatjes!`, "Op Vandaag zie je nu hoe jullie week loopt. Moedig elkaar gerust aan.");
   laadMaatjes();
 });
 mEl("maatje-nee").addEventListener("click", () => {

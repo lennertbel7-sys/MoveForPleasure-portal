@@ -39,7 +39,7 @@ async function bewaarHerinneringTeksten() {
     if (!items.length) return;
     perDag[dag] = {
       titel: profiel.naam ? `Hoi ${profiel.naam}! Vandaag op je planning` : "Vandaag op je planning",
-      tekst: items.map(planTekst).join(", ") + ". Zin? Elke minuut telt 🧡",
+      tekst: items.map(planTekst).join(", ") + ". Zin? Elke minuut telt.",
     };
   });
   try {
@@ -76,7 +76,7 @@ async function pushAanzetten() {
       || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: sleutelNaarBytes(sleutel) });
     await registreerToestel(abonnement);
     await bewaarHerinneringTeksten();
-    toonToast("📲 Meldingen staan aan op dit toestel!");
+    toonToast("Meldingen staan aan op dit toestel.");
   } catch (e) {
     console.warn("Pushmeldingen aanzetten mislukt", e);
     toonToast("Meldingen aanzetten lukte niet. Je krijgt je herinnering dan per mail.");
@@ -136,7 +136,7 @@ async function stuurTestmelding() {
       body: JSON.stringify({ test: true }),
     });
     const antwoord = await r.json();
-    toonToast(antwoord.toestellen > 0 ? "🔔 Testmelding verstuurd!" : "Er is nog geen toestel met meldingen. Zet ze eerst aan.");
+    toonToast(antwoord.toestellen > 0 ? "Testmelding verstuurd." : "Er is nog geen toestel met meldingen. Zet ze eerst aan.");
   } catch {
     toonToast("Testmelding versturen lukte niet. Heb je internet?");
   }
@@ -157,16 +157,16 @@ async function toonHerinneringen() {
   const test = hEl("h-test");
   hEl("h-ios-tip").hidden = !(IS_IOS && !IS_GEINSTALLEERD);
   if (!PUSH_MOGELIJK) {
-    status.textContent = "📧 Dit toestel kan geen meldingen tonen. Je krijgt je herinnering per mail.";
+    status.textContent = "Dit toestel kan geen meldingen tonen. Je krijgt je herinnering per mail.";
     knop.hidden = true; test.hidden = true;
     return;
   }
   const abonnement = await huidigAbonnement();
   const aan = Boolean(abonnement) && Notification.permission === "granted";
   status.textContent = aan
-    ? "✅ Meldingen staan aan op dit toestel."
+    ? "Meldingen staan aan op dit toestel."
     : Notification.permission === "denied"
-      ? "🚫 Meldingen zijn geblokkeerd in je browser. Je krijgt je herinnering per mail."
+      ? "Meldingen zijn geblokkeerd in je browser. Je krijgt je herinnering per mail."
       : "Krijg je herinnering als melding op dit toestel:";
   knop.hidden = aan || Notification.permission === "denied";
   test.hidden = !aan;
@@ -184,14 +184,14 @@ hEl("h-aan").addEventListener("change", (e) => {
   toonHerinneringen();
   if (e.target.checked) {
     bewaarHerinneringTeksten();
-    toonToast(`🔔 Herinneringen staan aan, om ${herinneringInstellingen().uur}u op dagen waarop je iets plande.`);
+    toonToast(`Herinneringen staan aan, om ${herinneringInstellingen().uur}u op dagen waarop je iets plande.`);
   } else {
     toonToast("Herinneringen staan uit.");
   }
 });
 hEl("h-uur").addEventListener("change", (e) => {
   bewaarHerinnering({ uur: Number(e.target.value) });
-  toonToast(`🔔 Je krijgt je herinnering om ${e.target.value}u.`);
+  toonToast(`Je krijgt je herinnering om ${e.target.value}u.`);
 });
 hEl("h-mail").addEventListener("change", (e) => bewaarHerinnering({ mail: e.target.checked }));
 hEl("h-push-aan").addEventListener("click", pushAanzetten);

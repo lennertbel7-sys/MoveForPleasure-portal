@@ -13,20 +13,20 @@ const pEl = (id) => document.getElementById(id);
 // Pro = 3 duidelijke beloftes (wat je eraan hebt), plus een paar bonussen.
 // De id's zijn dezelfde als in de tabel pro_interesse.
 const PRO_BELOFTES = [
-  { id: "plannen", icoon: "🗺️", naam: "Een plan dat je ergens brengt",
+  { id: "plannen", icoon: "kaart", naam: "Een plan dat je ergens brengt",
     uitleg: "Plannen van 4 tot 8 weken, bv. van 0 naar 5 km, sterker in 6 weken of elke dag wandelen.",
-    punten: ["Elke week precies weten wat je doet", "Past zich aan als je een dag mist", "Een feestje als je de finish haalt 🎉"] },
-  { id: "redder", icoon: "🛟", naam: "Je weekritme is veilig",
+    punten: ["Elke week precies weten wat je doet", "Past zich aan als je een dag mist", "Een feestje als je de finish haalt"] },
+  { id: "redder", icoon: "schild", naam: "Je weekritme is veilig",
     uitleg: "Drukke week, ziek of op vakantie? Je reeks blijft gewoon staan.",
     punten: ["Elke maand een weekritme-redder", "Plan een rustweek zonder je reeks te verliezen", "Nooit meer \"alles kwijt\" na één slechte week"] },
-  { id: "groepjes", icoon: "👯", naam: "Samen sterker",
+  { id: "groepjes", icoon: "personen", naam: "Samen sterker",
     uitleg: "Beweeg met je vrienden, familie of collega's als groepje.",
     punten: ["Samen één weekdoel halen", "Zie wie er deze week al bewoog", "Samen vieren als het lukt"] },
 ];
 const PRO_BONUSSEN = [
-  { id: "coach",         icoon: "🤖", naam: "Persoonlijke coach", uitleg: "Denkt mee als het even niet lukt (later)." },
-  { id: "herinneringen", icoon: "🔔", naam: "Slimme herinneringen", uitleg: "Meerdere momenten, je eigen tekst." },
-  { id: "rapport",       icoon: "📊", naam: "Maandrapport", uitleg: "Je beweegmaand in je mailbox." },
+  { id: "coach",         icoon: "sparkle", naam: "Persoonlijke coach", uitleg: "Denkt mee als het even niet lukt (later)." },
+  { id: "herinneringen", icoon: "bel", naam: "Slimme herinneringen", uitleg: "Meerdere momenten, je eigen tekst." },
+  { id: "rapport",       icoon: "grafiek", naam: "Maandrapport", uitleg: "Je beweegmaand in je mailbox." },
 ];
 // Standaard toont de pagina het jaarabonnement (beste prijs per maand)
 const pro = { gekozen: new Set(), periode: "jaar", opLijst: false };
@@ -36,7 +36,7 @@ function tekenProPrijs() {
   pEl("pro-bedrag").textContent = jaar ? "€29,99" : "€3,99";
   pEl("pro-per").textContent = jaar ? "/ jaar" : "/ maand";
   pEl("pro-onder").textContent = jaar
-    ? "Slechts €2,50 per maand: minder dan één koffie. ☕"
+    ? "Slechts €2,50 per maand: minder dan één koffie."
     : "Maandelijks opzegbaar. Met een jaar betaal je maar €2,50 per maand.";
   document.querySelectorAll(".pro-wissel button").forEach(b => b.classList.toggle("actief", b.dataset.periode === pro.periode));
 }
@@ -49,7 +49,7 @@ function maakProKaart(f, groot) {
   knop.className = "pro-functie" + (groot ? " pro-belofte" : " pro-bonus") + (aan ? " gekozen" : "");
   knop.setAttribute("aria-pressed", aan);
   knop.innerHTML = `<span class="pro-functie-icoon"></span><span class="pro-functie-tekst"><strong></strong><small></small></span><span class="pro-vinkje" aria-hidden="true">${aan ? "✓" : ""}</span>`;
-  knop.querySelector(".pro-functie-icoon").textContent = f.icoon;
+  knop.querySelector(".pro-functie-icoon").innerHTML = ikoon(f.icoon);
   knop.querySelector("strong").textContent = f.naam;
   knop.querySelector("small").textContent = f.uitleg;
   if (groot && f.punten) {
@@ -80,12 +80,12 @@ function tekenProFuncties() {
 }
 
 function tekenProStatus() {
-  pEl("pro-ja").textContent = pro.opLijst ? "💾 Mijn keuzes bijwerken" : "💎 Ik wil Pro, hou me op de hoogte";
+  pEl("pro-ja").textContent = pro.opLijst ? "Mijn keuzes bijwerken" : "Ik wil Pro, hou me op de hoogte";
   pEl("pro-intrekken").hidden = !pro.opLijst;
   pEl("pro-melding").hidden = !pro.opLijst;
-  pEl("pro-melding").textContent = "✅ Je staat op de lijst! Je hoort als eerste wanneer Pro er is, met korting voor vroege leden.";
+  pEl("pro-melding").textContent = "Je staat op de lijst. Je hoort als eerste wanneer Pro er is, met korting voor vroege leden.";
   const rij = pEl("pro-rij-status");
-  if (rij) rij.textContent = pro.opLijst ? "Op de lijst ✓" : "Binnenkort";
+  if (rij) rij.textContent = pro.opLijst ? "Op de lijst" : "Binnenkort";
 }
 
 async function laadProInteresse() {
@@ -128,7 +128,7 @@ async function bewaarProInteresse() {
   const nieuw = !pro.opLijst;
   pro.opLijst = true;
   tekenProStatus();
-  toonToast(nieuw ? "💎 Top! Je staat op de lijst voor Pro." : "💾 Je keuzes zijn bijgewerkt.");
+  toonToast(nieuw ? "Je staat op de lijst voor Pro." : "Je keuzes zijn bijgewerkt.");
 }
 
 async function trekProIn() {

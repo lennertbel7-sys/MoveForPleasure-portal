@@ -81,7 +81,8 @@ function vernieuwBeweegKeuzes() {
     knop.type = "button";
     knop.className = "beweeg-chip";
     const vorige = vorigeKeer(naam);
-    knop.textContent = `${vorige && vorige.kracht ? "🏋️" : infoVoor(naam).icoon} ${naam}`;
+    knop.innerHTML = ikoon(vorige && vorige.kracht ? "halter" : infoVoor(naam).icoon);
+    knop.append(naam);
     knop.addEventListener("click", () => kiesBeweging(naam));
     chips.appendChild(knop);
   });
@@ -124,7 +125,7 @@ function vulVorigeKeerIn() {
   hint.hidden = !vorige;
   if (vorige) {
     const wat = vorige.kracht ? krachtTekst(it) : cardioTekst(it);
-    hint.textContent = `↺ Vorige keer (${leesbareDatum(it.datum)}): ${wat.replace(/^.*? — /, "")}. Pas aan wat anders was.`;
+    hint.textContent = `Vorige keer (${leesbareDatum(it.datum)}): ${wat.replace(/^.*? — /, "")}. Pas aan wat anders was.`;
   }
 }
 document.getElementById("beweeg-wat").addEventListener("input", vulVorigeKeerIn);

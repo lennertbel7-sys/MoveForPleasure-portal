@@ -123,25 +123,25 @@ function aantalRecords() {
 // uitleg = wat je moet doen (zie je bij een vergrendelde badge)
 // proficiat = wat je te zien krijgt als je hem net vrijspeelt
 const badges = [
-  { id: "eerste",   icoon: "👟", naam: "Eerste stap",      uitleg: "Houd je eerste beweegmoment bij",          behaald: s => s.totaal >= 1,
-    proficiat: "Je eerste beweegmoment staat erin! Het begin is gemaakt, en dat is altijd het moeilijkste stuk. 🧡" },
-  { id: "streak3",  icoon: "🔥", naam: "Op stoom",         uitleg: "3 dagen op rij actief",           behaald: s => s.langste >= 3,
+  { id: "eerste",   icoon: "lopen", naam: "Eerste stap",      uitleg: "Houd je eerste beweegmoment bij",          behaald: s => s.totaal >= 1,
+    proficiat: "Je eerste beweegmoment staat erin! Het begin is gemaakt, en dat is altijd het moeilijkste stuk." },
+  { id: "streak3",  icoon: "vlam", naam: "Op stoom",         uitleg: "3 dagen op rij actief",           behaald: s => s.langste >= 3,
     proficiat: "Drie dagen op rij in beweging. Je zit lekker in je ritme!" },
-  { id: "week1",    icoon: "🎯", naam: "Doel geraakt",     uitleg: "Haal voor het eerst je weekritme", behaald: s => s.wekenGehaald >= 1,
+  { id: "week1",    icoon: "doel", naam: "Doel geraakt",     uitleg: "Haal voor het eerst je weekritme", behaald: s => s.wekenGehaald >= 1,
     proficiat: "Je eerste weekritme is gehaald! Zo groeit een gewoonte die blijft." },
-  { id: "record1",  icoon: "🏆", naam: "Sterker dan ooit", uitleg: "Verbeter een persoonlijk record", behaald: s => s.records >= 1,
+  { id: "record1",  icoon: "medaille", naam: "Sterker dan ooit", uitleg: "Verbeter een persoonlijk record", behaald: s => s.records >= 1,
     proficiat: "Je eerste persoonlijke record! Voel je hoe je lichaam sterker wordt?" },
-  { id: "allround", icoon: "⚡", naam: "Allrounder",       uitleg: "Kracht én cardio in één week",    behaald: s => s.allround,
+  { id: "allround", icoon: "bliksem", naam: "Allrounder",       uitleg: "Kracht én cardio in één week",    behaald: s => s.allround,
     proficiat: "Kracht én cardio in één week. Afwisseling maakt bewegen extra leuk!" },
-  { id: "tien",     icoon: "💪", naam: "Tien keer",        uitleg: "10 keer bewogen",            behaald: s => s.totaal >= 10,
-    proficiat: "Tien keer bewogen! Dit is geen toeval meer, dit wordt een gewoonte. 🌱" },
-  { id: "streak7",  icoon: "🌟", naam: "Weekstrijder",     uitleg: "7 dagen op rij actief",           behaald: s => s.langste >= 7,
+  { id: "tien",     icoon: "halter", naam: "Tien keer",        uitleg: "10 keer bewogen",            behaald: s => s.totaal >= 10,
+    proficiat: "Tien keer bewogen! Dit is geen toeval meer, dit wordt een gewoonte." },
+  { id: "streak7",  icoon: "ster", naam: "Weekstrijder",     uitleg: "7 dagen op rij actief",           behaald: s => s.langste >= 7,
     proficiat: "Een volle week elke dag in beweging. Wat een energie! Gun jezelf ook een rustdag." },
-  { id: "reeks4",   icoon: "📈", naam: "Een maand sterk",  uitleg: "4 weken op rij je weekritme",      behaald: s => s.weekreeks >= 4,
+  { id: "reeks4",   icoon: "grafiek", naam: "Een maand sterk",  uitleg: "4 weken op rij je weekritme",      behaald: s => s.weekreeks >= 4,
     proficiat: "Vier weken op rij je challenge gehaald. Een hele maand: daar haken de meeste mensen af, jij niet!" },
-  { id: "vijftig",  icoon: "🥇", naam: "Vijftig!",         uitleg: "50 keer bewogen",            behaald: s => s.totaal >= 50,
-    proficiat: "Vijftig keer bewogen. Kijk eens hoe ver je al gekomen bent! 🥳" },
-  { id: "reeks12",  icoon: "👑", naam: "Gewoonte-held",    uitleg: "12 weken op rij je weekritme",     behaald: s => s.weekreeks >= 12,
+  { id: "vijftig",  icoon: "medaille", naam: "Vijftig!",         uitleg: "50 keer bewogen",            behaald: s => s.totaal >= 50,
+    proficiat: "Vijftig keer bewogen. Kijk eens hoe ver je al gekomen bent." },
+  { id: "reeks12",  icoon: "schild", naam: "Gewoonte-held",    uitleg: "12 weken op rij je weekritme",     behaald: s => s.weekreeks >= 12,
     proficiat: "Twaalf weken op rij. Bewegen hoort nu gewoon bij wie je bent. Echt knap!" }
 ];
 
@@ -237,33 +237,33 @@ function aanmoediging() {
   const dag = (n) => (n === 1 ? "dag" : "dagen");
 
   if (totaal === 0) {
-    return "Welkom! Elke beweging telt, ook een korte wandeling. Waar heb jij vandaag zin in? 😃";
+    return "Welkom! Elke beweging telt, ook een korte wandeling. Waar heb jij vandaag zin in?";
   }
   // Even weg geweest? Geen verwijten, gewoon blij dat je er bent.
   const pauze = dagenSindsLaatsteBeweging();
   if (!vandaagActief && pauze !== null && pauze >= PAUZE_DAGEN) {
-    return "Fijn dat je er weer bent! 🧡 Geen inhaalwerk nodig: één rustige wandeling is een prima herstart.";
+    return "Fijn dat je er weer bent. Geen inhaalwerk nodig: één rustige wandeling is een prima herstart.";
   }
   if (vandaagActief && nogNodig === 0) {
-    return "Je weekritme is gehaald! Alles wat je nu nog doet is pure bonus. Geniet ervan! 🌟";
+    return "Je weekritme is gehaald! Alles wat je nu nog doet is pure bonus. Geniet ervan.";
   }
   if (vandaagActief) {
-    return `Fijn dat je bewogen hebt vandaag! Nog ${nogNodig} ${dag(nogNodig)} en je weekritme is gehaald. 🧡`;
+    return `Fijn dat je bewogen hebt vandaag! Nog ${nogNodig} ${dag(nogNodig)} en je weekritme is gehaald.`;
   }
   if (nogNodig === 0) {
-    return "Je weekritme heb je al gehaald. Vandaag rusten of nog even bewegen voor de fun? Allebei goed. 😌";
+    return "Je weekritme heb je al gehaald. Vandaag rusten of nog even bewegen voor de fun? Allebei goed.";
   }
   const weken = berekenWeekreeks();
   if (weken >= 2) {
-    return `Al ${weken} weken op rij je challenge gehaald! 📈 Nog ${nogNodig} ${dag(nogNodig)} deze week en je bouwt verder aan je ritme.`;
+    return `Al ${weken} weken op rij je weekritme gehaald. Nog ${nogNodig} ${dag(nogNodig)} deze week en je bouwt verder aan je ritme.`;
   }
   if (nogNodig > dagenOver) {
     return "Drukke week? Helemaal oké. Elke beweging telt, ook een kleine. Doe vandaag gewoon iets wat je leuk vindt.";
   }
   if (nogNodig === dagenOver) {
-    return `Nog ${nogNodig} ${dag(nogNodig)} en nog ${dagenOver} ${dag(dagenOver)} over: perfect haalbaar. Waar heb je zin in? 💥`;
+    return `Nog ${nogNodig} ${dag(nogNodig)} en nog ${dagenOver} ${dag(dagenOver)} over: perfect haalbaar. Waar heb je zin in?`;
   }
-  return `Nog ${nogNodig} ${dag(nogNodig)} voor je weekritme, en je hebt nog ${dagenOver} ${dag(dagenOver)}. Zonder stress, gewoon op jouw tempo. 🙂`;
+  return `Nog ${nogNodig} ${dag(nogNodig)} voor je weekritme, en je hebt nog ${dagenOver} ${dag(dagenOver)}. Zonder stress, gewoon op jouw tempo.`;
 }
 
 // ===== Spreuk van de dag =====
@@ -296,8 +296,8 @@ function spreukVanDeDag() {
 // ===== Felicitaties na het loggen =====
 // Korte, afwisselende complimenten voor een gewone log.
 const complimenten = [
-  "Lekker bezig! 💪", "Die telt! 🎉", "Goed gedaan! ✨", "Fijn dat je bewoog! 🧡",
-  "Weer een stapje verder! 🚀", "Je lichaam zegt dankjewel! 🙌", "Zo leuk! 😃"
+  "Lekker bezig!", "Die telt!", "Goed gedaan!", "Fijn dat je bewoog!",
+  "Weer een stapje verder.", "Je lichaam zegt dankjewel.", "Mooi zo!"
 ];
 function willekeurigCompliment() {
   return complimenten[Math.floor(Math.random() * complimenten.length)];

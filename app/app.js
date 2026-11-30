@@ -86,12 +86,12 @@ function wisMetHerstel(soort, item, wisFunctie) {
   vernieuwAlles();
   toonToast("Verwijderd", {
     label: "Ongedaan maken",
-    doe: () => { herstelItem(soort, item); vernieuwAlles(); toonToast("Teruggezet ✓"); },
+    doe: () => { herstelItem(soort, item); vernieuwAlles(); toonToast("Teruggezet"); },
   });
 }
 
 function toonViering(icoon, titel, tekst) {
-  document.getElementById("viering-icoon").textContent = icoon;
+  document.getElementById("viering-icoon").innerHTML = ikoon(icoon); // icoon = naam uit iconen.js
   document.getElementById("viering-titel").textContent = titel;
   document.getElementById("viering-tekst").textContent = tekst;
   const viering = document.getElementById("viering");
@@ -131,29 +131,29 @@ function vierResultaat(voor, isRecord, oefening) {
   const streak = berekenStreak();
   const badgesNieuw = nieuweBadges();
   const badgeTekst = badgesNieuw.length
-    ? ` Nieuwe badge: ${badgesNieuw.map(b => b.icoon + " " + b.naam).join(", ")}!`
+    ? ` Nieuwe badge: ${badgesNieuw.map(b => b.naam).join(", ")}!`
     : "";
 
   const level = huidigLevel();
 
   // Terug na een pauze: dat is het belangrijkste moment om te vieren
   if (voor.pauze !== null && voor.pauze >= PAUZE_DAGEN && voor.vandaagActief === false && gekozenDatum === vandaagTekst()) {
-    toonViering("👋", "Welkom terug!",
-      `Na ${voor.pauze} dagen pauze weer in beweging. Opnieuw beginnen is misschien wel de knapste stap van allemaal. 🧡` + badgeTekst);
+    toonViering("zon", "Welkom terug!",
+      `Na ${voor.pauze} dagen pauze weer in beweging. Opnieuw beginnen is misschien wel de knapste stap van allemaal.` + badgeTekst);
   } else if (isRecord) {
-    toonViering("🏆", "Nieuw persoonlijk record!", `Zwaarder dan ooit bij ${oefening}. Voel je hoe sterk je wordt? 💪` + badgeTekst);
+    toonViering("medaille", "Nieuw persoonlijk record!", `Zwaarder dan ooit bij ${oefening}. Voel je hoe sterk je wordt?` + badgeTekst);
   } else if (level.nummer > voor.level) {
-    toonViering("⭐", `Level up! Level ${level.nummer}`,
+    toonViering("ster", `Level up! Level ${level.nummer}`,
       `Je bent nu officieel "${level.naam}". Elke training brengt je verder.` + badgeTekst);
   } else if (voor.actief < weekdoel && nuActief >= weekdoel) {
     const reeks = berekenWeekreeks();
-    toonViering("🎯", "Weekritme gehaald!",
+    toonViering("doel", "Weekritme gehaald!",
       (reeks > 1 ? `Al ${reeks} weken op rij! ` : "") + "Zo groeit een gewoonte die blijft. Geniet ervan!" + badgeTekst);
   } else if (streak > voor.streak && [3, 7, 14, 21, 30, 50, 100].includes(streak)) {
-    toonViering("🔥", `${streak} dagen op rij!`, "Wat een energie! Gun jezelf ook af en toe een rustdag. 😌" + badgeTekst);
+    toonViering("vlam", `${streak} dagen op rij!`, "Wat een energie! Gun jezelf ook af en toe een rustdag." + badgeTekst);
   } else if (badgesNieuw.length) {
     const b = badgesNieuw[0];
-    const extra = badgesNieuw.slice(1).map(x => `${x.icoon} ${x.naam}`).join(", ");
+    const extra = badgesNieuw.slice(1).map(x => x.naam).join(", ");
     toonViering(b.icoon, `Nieuwe badge: ${b.naam}`, b.proficiat + (extra ? ` Je speelde ook vrij: ${extra}.` : ""));
   } else {
     toonToast(willekeurigCompliment());
@@ -175,11 +175,11 @@ function vernieuwStreakBadge() {
   const weken = berekenWeekreeks();
   const streak = berekenStreak();
   if (weken > 0) {
-    badge.innerHTML = `📈 ${weken} ${weken === 1 ? "week" : "weken"}`;
+    badge.innerHTML = `${ikoon("grafiek")}${weken} ${weken === 1 ? "week" : "weken"}`;
     badge.title = "Zoveel weken op rij haalde je je weekritme";
   } else if (streak > 1) {
     // De vlam flakkert (zie .vlam in style.css)
-    badge.innerHTML = `<span class="vlam">🔥</span> ${streak} dagen`;
+    badge.innerHTML = `${ikoon("vlam", "vlam")}${streak} dagen`;
     badge.title = "Zoveel dagen op rij in beweging";
   } else {
     badge.innerHTML = "";
@@ -195,7 +195,7 @@ function vernieuwVandaag() {
     `${dagNamenVoluit[dagSleutel]} ${nu.getDate()}/${nu.getMonth() + 1}`;
 
   // Groet, aanmoediging en de drie cijfers
-  document.getElementById("groet").textContent = groet() + (profiel.naam ? `, ${profiel.naam}` : "") + "! 👋";
+  document.getElementById("groet").textContent = groet() + (profiel.naam ? `, ${profiel.naam}` : "");
   document.getElementById("aanmoediging").textContent = aanmoediging();
   document.getElementById("cijfer-weekreeks").textContent = berekenWeekreeks();
   document.getElementById("cijfer-totaal").textContent = workouts.length + cardio.length;
@@ -207,10 +207,10 @@ function vernieuwVandaag() {
   // (Hoeveel dagen je nog nodig hebt, zegt de aanmoediging hierboven al.)
   const reeks = berekenWeekreeks();
   let ritme = "";
-  if (reeks > 1) ritme = `🔥 Al ${reeks} weken op rij je weekritme gehaald`;
+  if (reeks > 1) ritme = `Al ${reeks} weken op rij je weekritme gehaald`;
   else if (reeks === 1) ritme = actiefDezeWeek >= weekdoel
-    ? "🎉 Weekritme gehaald deze week!"            // de reeks van 1 is deze week zelf
-    : "🔥 Vorige week je weekritme gehaald. Ga zo door!";
+    ? "Weekritme gehaald deze week."            // de reeks van 1 is deze week zelf
+    : "Vorige week je weekritme gehaald. Ga zo door.";
   document.getElementById("ritme-zin").textContent = ritme;
   const omtrek = 2 * Math.PI * 34;
   const deel = Math.min(1, actiefDezeWeek / weekdoel);
@@ -218,11 +218,11 @@ function vernieuwVandaag() {
   ringVoor.style.strokeDasharray = omtrek;
   ringVoor.style.strokeDashoffset = omtrek * (1 - deel);
   document.getElementById("ring").classList.toggle("vol", deel >= 1);
-  document.getElementById("ring-tekst").textContent = deel >= 1 ? "🎉" : `${actiefDezeWeek}/${weekdoel}`;
+  document.getElementById("ring-tekst").textContent = deel >= 1 ? "✓" : `${actiefDezeWeek}/${weekdoel}`;
 
   // Level en XP
   const level = huidigLevel();
-  document.getElementById("level-naam").textContent = `⭐ Level ${level.nummer} · ${level.naam}`;
+  document.getElementById("level-naam").textContent = `Level ${level.nummer} · ${level.naam}`;
   document.getElementById("level-xp").textContent = level.tot
     ? `${level.xp} / ${level.tot} XP`
     : `${level.xp} XP · max level!`;
@@ -253,7 +253,7 @@ function vernieuwVandaag() {
     const div = document.createElement("div");
     div.className = "badge" + (behaald.includes(b.id) ? " behaald" : "");
     div.title = b.uitleg;
-    div.innerHTML = `<span class="badge-icoon">${behaald.includes(b.id) ? b.icoon : "🔒"}</span><small></small>`;
+    div.innerHTML = `<span class="badge-icoon">${ikoon(behaald.includes(b.id) ? b.icoon : "slot")}</span><small></small>`;
     div.querySelector("small").textContent = b.naam;
     badgeVak.appendChild(div);
   });
@@ -264,8 +264,8 @@ function vernieuwVandaag() {
 
   // Recente activiteit: workouts en cardio samen, nieuwste eerst
   const alles = [
-    ...workouts.map(w => ({ datum: w.datum, id: w.id, tekst: krachtTekst(w) })),
-    ...cardio.map(c => ({ datum: c.datum, id: c.id, tekst: cardioTekst(c) }))
+    ...workouts.map(w => ({ datum: w.datum, id: w.id, tekst: krachtTekst(w), ik: "halter" })),
+    ...cardio.map(c => ({ datum: c.datum, id: c.id, tekst: cardioTekst(c), ik: infoVoor(c.type).icoon }))
   ].sort((a, b) => b.datum.localeCompare(a.datum) || b.id - a.id);
   // Op Vandaag alleen de laatste 3; de rest staat bij Vooruitgang
   document.getElementById("recent-alles").hidden = alles.length <= 3;
@@ -274,13 +274,14 @@ function vernieuwVandaag() {
   const lijst = document.getElementById("recente-lijst");
   lijst.innerHTML = "";
   if (alles.length === 0) {
-    lijst.innerHTML = `<li><span class="gedempt">Nog niets bijgehouden. Elke beweging telt, begin waar je zin in hebt! 😃</span></li>`;
+    lijst.innerHTML = `<li><span class="gedempt">Nog niets bijgehouden. Elke beweging telt, begin waar je zin in hebt.</span></li>`;
     return;
   }
   alles.forEach(item => {
     const li = document.createElement("li");
     const tekst = document.createElement("span");
-    tekst.textContent = item.tekst;
+    tekst.innerHTML = ikoon(item.ik, "sport-ik");
+    tekst.append(item.tekst);
     const datum = document.createElement("span");
     datum.className = "datum";
     datum.textContent = leesbareDatum(item.datum);
@@ -310,14 +311,15 @@ function vernieuwWorkoutLijst() {
   opDag.forEach(w => {
     const li = document.createElement("li");
     const tekst = document.createElement("span");
-    tekst.textContent = krachtTekst(w);
+    tekst.innerHTML = ikoon("halter", "sport-ik");
+    tekst.append(krachtTekst(w));
     const datum = document.createElement("span");
     datum.className = "datum";
     datum.textContent = leesbareDatum(w.datum);
     const wis = document.createElement("button");
     wis.className = "wissen";
     wis.type = "button";
-    wis.textContent = "✕";
+    wis.innerHTML = ikoon("kruis");
     wis.setAttribute("aria-label", "Verwijderen");
     wis.onclick = () => wisMetHerstel("workouts", w, verwijderWorkout);
     li.append(tekst, datum, wis);
@@ -332,14 +334,15 @@ function vernieuwCardioLijst() {
   opDag.forEach(c => {
     const li = document.createElement("li");
     const tekst = document.createElement("span");
-    tekst.textContent = cardioTekst(c);
+    tekst.innerHTML = ikoon(infoVoor(c.type).icoon, "sport-ik");
+    tekst.append(cardioTekst(c));
     const datum = document.createElement("span");
     datum.className = "datum";
     datum.textContent = leesbareDatum(c.datum);
     const wis = document.createElement("button");
     wis.className = "wissen";
     wis.type = "button";
-    wis.textContent = "✕";
+    wis.innerHTML = ikoon("kruis");
     wis.setAttribute("aria-label", "Verwijderen");
     wis.onclick = () => wisMetHerstel("cardio", c, verwijderCardio);
     li.append(tekst, datum, wis);

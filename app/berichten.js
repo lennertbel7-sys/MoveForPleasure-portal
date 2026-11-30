@@ -10,10 +10,10 @@
 // ============================================================
 
 const categorieInfo = {
-  motivatie: { icoon: "💪", naam: "Motivatie" },
-  weetje:    { icoon: "💡", naam: "Weetje" },
-  tip:       { icoon: "🎯", naam: "Tip" },
-  nieuws:    { icoon: "📣", naam: "Nieuws" }
+  motivatie: { icoon: "", naam: "Motivatie" },
+  weetje:    { icoon: "", naam: "Weetje" },
+  tip:       { icoon: "", naam: "Tip" },
+  nieuws:    { icoon: "", naam: "Nieuws" }
 };
 
 let berichten = opslag.laad("berichten-cache", []);
@@ -79,10 +79,10 @@ function maakBerichtKaart(bericht, opties = {}) {
   kop.className = "bericht-kop";
   const label = document.createElement("span");
   label.className = "bericht-label";
-  label.textContent = `${info.icoon} ${info.naam}${bericht.automatisch ? " van de week" : ""}`;
+  label.textContent = `${info.naam}${bericht.automatisch ? " van de week" : ""}`;
   const datum = document.createElement("span");
   datum.className = "bericht-datum";
-  datum.textContent = (bericht.vastgepind ? "📌 " : "") + wanneer(bericht.gepubliceerd_op);
+  datum.textContent = (bericht.vastgepind ? "Vastgepind · " : "") + wanneer(bericht.gepubliceerd_op);
   kop.append(label, datum);
 
   const titel = document.createElement("h3");
@@ -134,7 +134,7 @@ function vernieuwBerichten() {
     kaart.className = "bericht spreuk";
     const label = document.createElement("span");
     label.className = "bericht-label";
-    label.textContent = "✨ Spreuk van de dag";
+    label.textContent = "Spreuk van de dag";
     const tekst = document.createElement("p");
     tekst.className = "spreuk-tekst";
     tekst.textContent = spreukVanDeDag();

@@ -30,19 +30,19 @@ document.getElementById("profiel-knop").addEventListener("click", () => {
 });
 
 function initiaal() {
-  return profiel.naam ? profiel.naam.trim().charAt(0).toUpperCase() : "👤";
+  return profiel.naam ? profiel.naam.trim().charAt(0).toUpperCase() : "";
 }
 
 // ===== Alles op het profielscherm tekenen =====
 function vernieuwProfiel() {
   document.getElementById("p-zondagmail").checked = profiel.zondagmail !== false;
-  document.getElementById("profiel-knop").textContent = initiaal();
-  document.getElementById("profiel-avatar").textContent = initiaal();
+  document.getElementById("profiel-knop").innerHTML = initiaal() || ikoon("persoon");
+  document.getElementById("profiel-avatar").innerHTML = initiaal() || ikoon("persoon");
   document.getElementById("profiel-naam").textContent = profiel.naam || "Mijn profiel";
 
   const alleDatums = [...workouts, ...cardio].map(x => x.datum).sort();
   const delen = [];
-  if (profiel.doel) delen.push("🎯 " + doelNamen[profiel.doel]);
+  if (profiel.doel) delen.push(doelNamen[profiel.doel]);
   if (profiel.niveau) delen.push(niveauNamen[profiel.niveau]);
   if (alleDatums.length) delen.push("Actief sinds " + leesbareDatum(alleDatums[0]));
   document.getElementById("profiel-sub").textContent =
@@ -72,20 +72,20 @@ function vernieuwStatistieken() {
 
   // Alleen cijfers tonen die bij jou passen: wie wandelt, ziet geen "0 kg getild"
   const cijfers = [
-    ["💪", getal(workouts.length + cardio.length), "keer bewogen"],
-    ["📅", getal(actieveDagen().size), "actieve dagen"],
+    ["activiteit", getal(workouts.length + cardio.length), "keer bewogen"],
+    ["kalender", getal(actieveDagen().size), "actieve dagen"],
   ];
-  if (cardioMinuten > 0) cijfers.push(["⏱️", cardioMinuten >= 120 ? getal(cardioMinuten / 60, 1) + " u" : getal(cardioMinuten) + " min", "bewogen"]);
-  if (km > 0) cijfers.push(["📍", getal(km, 1) + " km", "afgelegd"]);
-  if (volume > 0) cijfers.push(["🏋️", volume >= 1000 ? getal(volume / 1000, 1) + " ton" : getal(volume) + " kg", "totaal getild"]);
-  if (langsteStreak() > 1) cijfers.push(["🔥", getal(langsteStreak()), "dagen op rij (record)"]);
+  if (cardioMinuten > 0) cijfers.push(["klok", cardioMinuten >= 120 ? getal(cardioMinuten / 60, 1) + " u" : getal(cardioMinuten) + " min", "bewogen"]);
+  if (km > 0) cijfers.push(["kaart", getal(km, 1) + " km", "afgelegd"]);
+  if (volume > 0) cijfers.push(["halter", volume >= 1000 ? getal(volume / 1000, 1) + " ton" : getal(volume) + " kg", "totaal getild"]);
+  if (langsteStreak() > 1) cijfers.push(["vlam", getal(langsteStreak()), "dagen op rij (record)"]);
 
   const vak = document.getElementById("statistieken");
   vak.innerHTML = "";
   cijfers.forEach(([icoon, waarde, label]) => {
     const div = document.createElement("div");
     div.className = "statistiek";
-    div.innerHTML = `<span class="stat-icoon">${icoon}</span><strong></strong><small></small>`;
+    div.innerHTML = `<span class="stat-icoon">${ikoon(icoon)}</span><strong></strong><small></small>`;
     div.querySelector("strong").textContent = waarde;
     div.querySelector("small").textContent = label;
     vak.appendChild(div);
@@ -95,7 +95,7 @@ function vernieuwStatistieken() {
     const div = document.createElement("p");
     div.className = "favoriet gedempt";
     const naam = workouts.find(w => w.oefening.trim().toLowerCase() === favoriet[0]).oefening;
-    div.textContent = `⭐ Favoriete oefening: ${naam} (${favoriet[1]}×)`;
+    div.textContent = `Favoriete oefening: ${naam} (${favoriet[1]}×)`;
     vak.appendChild(div);
   }
 }
@@ -171,7 +171,7 @@ function vernieuwGewicht() {
     datum.textContent = leesbareDatum(g.datum);
     const wis = document.createElement("button");
     wis.className = "wissen";
-    wis.textContent = "✕";
+    wis.innerHTML = ikoon("kruis");
     wis.setAttribute("aria-label", "Meting verwijderen");
     wis.type = "button";
     wis.onclick = () => wisMetHerstel("gewichten", g, verwijderGewicht);
@@ -217,7 +217,7 @@ document.getElementById("gewicht-formulier").addEventListener("submit", (e) => {
   logGewicht(Math.round(kg * 10) / 10);
   e.target.reset();
   vernieuwAlles();
-  toonToast("Gewicht opgeslagen ✓");
+  toonToast("Gewicht opgeslagen");
 });
 
 // ===== Persoonlijke records =====
@@ -270,7 +270,7 @@ function vulProfielFormulier() {
 const zondagmailSchakelaar = document.getElementById("p-zondagmail");
 zondagmailSchakelaar.addEventListener("change", () => {
   bewaarProfiel({ ...profiel, zondagmail: zondagmailSchakelaar.checked });
-  toonToast(zondagmailSchakelaar.checked ? "📬 Je krijgt elke zondag je beweegweek" : "Zondagmail staat uit");
+  toonToast(zondagmailSchakelaar.checked ? "Je krijgt elke zondag je beweegweek" : "Zondagmail staat uit");
 });
 
 // ===== Schakelaar "Gewicht bijhouden" =====
@@ -317,7 +317,7 @@ document.getElementById("profiel-knop").addEventListener("click", () => {
 function zetGewichtAan() {
   bewaarProfiel({ ...profiel, gewichtVolgen: true });
   vernieuwAlles();
-  toonToast("⚖️ Gewicht bijhouden staat aan");
+  toonToast("Gewicht bijhouden staat aan");
   document.getElementById("gewicht-kaart").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
@@ -381,7 +381,7 @@ document.getElementById("profiel-formulier").addEventListener("submit", (e) => {
     // gewichtVolgen niet hier: dat loopt via de toestemming (schakelaar hierboven)
   });
   vernieuwAlles();
-  toonToast(profiel.naam ? `Opgeslagen, ${profiel.naam}! ✓` : "Gegevens opgeslagen ✓");
+  toonToast(profiel.naam ? `Opgeslagen, ${profiel.naam}.` : "Gegevens opgeslagen.");
 });
 
 // ===== Back-up downloaden =====

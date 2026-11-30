@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=37">
+  <link rel="stylesheet" href="style.css?v=38">
 </head>
 <body>
   <!-- ===== Welkomstscherm: eerst (gratis) account maken of inloggen (account.js) ===== -->
@@ -16,7 +16,7 @@
     <div class="welkom-inhoud">
       <img src="../icon.svg" alt="" width="72" height="72" class="welkom-logo">
       <h1 class="welkom-titel">Welkom bij MoveForPleasure</h1>
-      <p class="welkom-sub">Beweeg niet omdat het moet. Maar omdat het goed voelt. 🧡</p>
+      <p class="welkom-sub">Beweeg niet omdat het moet. Maar omdat het goed voelt.</p>
 
       <div id="account-uit" class="kaart account-kaart">
         <div class="account-wissel" role="tablist">
@@ -40,9 +40,9 @@
       </div>
 
       <ul class="welkom-punten">
-        <li>✅ Gratis beginnen, geen betaalgegevens nodig</li>
-        <li>☁️ Je beweging veilig bewaard, op al je toestellen</li>
-        <li>🔒 Je trainingen zijn privé, we verkopen nooit iets door. <a href="../privacy.html">Privacy</a></li>
+        <li><svg class="ik" aria-hidden="true"><use href="#i-vink"/></svg>Gratis beginnen, geen betaalgegevens nodig</li>
+        <li><svg class="ik" aria-hidden="true"><use href="#i-wolk"/></svg>Je beweging veilig bewaard, op al je toestellen</li>
+        <li><svg class="ik" aria-hidden="true"><use href="#i-slot"/></svg><span>Je trainingen zijn privé. <a href="../privacy.html">Lees hoe</a></span></li>
       </ul>
       <p class="welkom-medisch">MoveForPleasure geeft geen medisch advies. Twijfel je of bewegen voor jou veilig is? Overleg dan eerst met je huisarts.</p>
     </div>
@@ -52,8 +52,8 @@
     <h1 class="merk"><img src="../icon.svg" alt="" width="30" height="30">MoveForPleasure</h1>
     <div class="kop-rechts">
       <span id="streak-badge" class="streak-badge"></span>
-      <button id="berichten-knop" class="kop-knop" type="button" data-tab="berichten" aria-label="Berichten">🔔<b id="berichten-teller" class="teller-bolletje" hidden></b></button>
-      <button id="profiel-knop" class="profiel-knop" type="button" aria-label="Mijn profiel">👤</button>
+      <button id="berichten-knop" class="kop-knop" type="button" data-tab="berichten" aria-label="Berichten"><svg class="ik" aria-hidden="true"><use href="#i-bel"/></svg><b id="berichten-teller" class="teller-bolletje" hidden></b></button>
+      <button id="profiel-knop" class="profiel-knop" type="button" aria-label="Mijn profiel"><svg class="ik" aria-hidden="true"><use href="#i-persoon"/></svg></button>
     </div>
   </header>
 
@@ -105,13 +105,13 @@
         <div id="vandaag-doel" class="vandaag-doel"></div>
         <h3>Vandaag op je planning</h3>
         <div id="vandaag-schema"></div>
-        <button class="snel-knop snel-knop-hoofd" data-naar="bewegen">➕ Beweging loggen</button>
+        <button class="snel-knop snel-knop-hoofd" data-naar="bewegen"><svg class="ik" aria-hidden="true"><use href="#i-plus"/></svg>Beweging loggen</button>
       </div>
 
       <!-- Samen bewegen: je beweegmaatjes (maatjes.js) -->
       <div class="kaart samen-kaart" id="samen-kaart">
         <div class="kaart-kop">
-          <h3>👯 Samen bewegen</h3>
+          <h3>Samen bewegen</h3>
           <button type="button" id="maatje-uitnodigen" class="link-knop">+ Uitnodigen</button>
         </div>
         <div id="aanmoedigingen" class="aanmoedigingen" hidden></div>
@@ -164,7 +164,7 @@
         </div>
 
         <details id="beweeg-details" class="beweeg-details">
-          <summary>➕ Meer details <span>(afstand, gewicht, sets, rondes)</span></summary>
+          <summary>Meer details <span>(afstand, gewicht, sets, rondes)</span></summary>
           <label class="veld-label" for="beweeg-km">Afstand</label>
           <input type="number" id="beweeg-km" placeholder="km" min="0" step="0.1" inputmode="decimal">
 
@@ -176,7 +176,7 @@
           </div>
 
           <!-- Optioneel: rondes met tijd en aantal (bv. touwspringen) -->
-          <button type="button" id="rondes-knop" class="rondes-knop">➕ Rondes toevoegen <span>(tijd &amp; aantal per ronde)</span></button>
+          <button type="button" id="rondes-knop" class="rondes-knop"><svg class="ik" aria-hidden="true"><use href="#i-plus"/></svg>Rondes toevoegen <span>(tijd &amp; aantal per ronde)</span></button>
           <div id="rondes-blok" class="rondes-blok" hidden>
             <div class="rondes-kop">
               <span>#</span><span>Tijd (min : sec)</span><span id="aantal-kop">Aantal</span><span></span>
@@ -204,7 +204,7 @@
     <section id="tab-schema" class="tab verborgen">
       <!-- ===== Mijn doel (planning.js) ===== -->
       <div class="kaart doel-kaart">
-        <h3>🎯 Mijn doel</h3>
+        <h3>Mijn doel</h3>
         <p class="gedempt">Waarom wil jij bewegen? Kies wat het best bij je past.</p>
         <div id="doel-tegels" class="doel-tegels" role="radiogroup" aria-label="Mijn doel"></div>
 
@@ -221,12 +221,12 @@
 
       <!-- ===== Weekplanning ===== -->
       <div class="kaart-kop planning-kop">
-        <h2>📅 Mijn weekplanning</h2>
-        <button type="button" id="vul-week" class="knop-klein-app">✨ Stel mijn week voor</button>
+        <h2>Mijn weekplanning</h2>
+        <button type="button" id="vul-week" class="knop-klein-app"><svg class="ik" aria-hidden="true"><use href="#i-sparkle"/></svg>Stel mijn week voor</button>
       </div>
       <p id="planning-status" class="planning-status"></p>
       <div id="planning-dagen" class="planning-dagen"></div>
-      <p class="gedempt klein-uitleg">Je planning herhaalt zich elke week. Lege dag = rustdag, ook goed! 😌</p>
+      <p class="gedempt klein-uitleg">Je planning herhaalt zich elke week. Een lege dag is een rustdag. Ook goed.</p>
     </section>
 
     <!-- ===== Tab: Mijn vooruitgang (cijfers en badges, getekend door profiel.js en app.js) ===== -->
@@ -238,16 +238,16 @@
         <div class="cijfers">
           <div class="cijfer">
             <strong id="cijfer-weekreeks">0</strong>
-            <span>📈 weken op rij je weekritme</span>
+            <span>weken op rij je weekritme</span>
           </div>
           <div class="cijfer">
             <strong id="cijfer-totaal">0</strong>
-            <span>🙌 keer bewogen</span>
+            <span>keer bewogen</span>
           </div>
         </div>
         <div class="level">
           <div class="level-kop">
-            <span id="level-naam" class="level-naam">⭐ Level 1 · Starter</span>
+            <span id="level-naam" class="level-naam">Level 1 · Starter</span>
             <span id="level-xp" class="level-xp">0 XP</span>
           </div>
           <div class="level-balk"><div id="level-vulling"></div></div>
@@ -288,7 +288,7 @@
 
       <!-- Persoonlijke records -->
       <div class="kaart">
-        <h3>🏆 Persoonlijke records</h3>
+        <h3>Persoonlijke records</h3>
         <ul id="records-lijst" class="lijst compact"></ul>
       </div>
 
@@ -302,7 +302,7 @@
 
       <!-- Pro komt eraan (pro.js): interesse meten, nog niet betalen -->
       <div class="kaart pro-teaser">
-        <div class="pro-teaser-kop"><span class="pro-diamant">💎</span><div><h3>MoveForPleasure Pro</h3><span class="pro-lint">Binnenkort</span></div></div>
+        <div class="pro-teaser-kop"><span class="pro-diamant"><svg class="ik" aria-hidden="true"><use href="#i-diamant"/></svg></span><div><h3>MoveForPleasure Pro</h3><span class="pro-lint">Binnenkort</span></div></div>
         <p class="gedempt">Hou het écht vol: een plan dat je ergens brengt, een vangnet voor drukke weken en samen bewegen in groepjes. Alles wat je nu gebruikt, blijft gratis.</p>
         <button type="button" class="knop-rand-app pro-open">Bekijk wat er komt</button>
       </div>
@@ -313,12 +313,12 @@
       <h2>Berichten</h2>
       <!-- Wissel tussen nieuws van de admin en je eigen chat -->
       <div class="account-wissel berichten-wissel" role="tablist">
-        <button type="button" id="wissel-nieuws" class="actief" role="tab">📣 Nieuws</button>
-        <button type="button" id="wissel-chat" role="tab">💬 Chat met ons <b id="chat-teller" class="teller-bolletje" hidden></b></button>
+        <button type="button" id="wissel-nieuws" class="actief" role="tab">Nieuws</button>
+        <button type="button" id="wissel-chat" role="tab">Chat met ons <b id="chat-teller" class="teller-bolletje" hidden></b></button>
       </div>
 
       <div id="paneel-nieuws">
-        <p class="gedempt tab-intro">Tips, weetjes en een flinke dosis motivatie, speciaal voor jou. 🧡</p>
+        <p class="gedempt tab-intro">Tips, weetjes en motivatie om je op weg te helpen.</p>
         <div id="berichten-lijst"></div>
       </div>
 
@@ -329,7 +329,7 @@
           <img src="../icon.svg" alt="" width="38" height="38" class="chat-avatar">
           <div>
             <strong>MoveForPleasure</strong>
-            <span class="chat-venster-sub">Meestal antwoord binnen een dag 🧡</span>
+            <span class="chat-venster-sub">Meestal antwoord binnen een dag</span>
           </div>
         </div>
         <!-- Berichten -->
@@ -338,7 +338,7 @@
         <!-- Typen + versturen -->
         <form id="chat-formulier" class="chat-invoer">
           <textarea id="chat-tekst" rows="1" maxlength="2000" placeholder="Typ je bericht…" required></textarea>
-          <button type="submit" aria-label="Versturen">➤</button>
+          <button type="submit" aria-label="Versturen"><svg class="ik" aria-hidden="true"><use href="#i-verstuur"/></svg></button>
         </form>
       </div>
     </section>
@@ -347,7 +347,7 @@
     <section id="tab-profiel" class="tab verborgen">
       <!-- Kop met initiaal, naam en doel -->
       <div class="kaart profiel-kop">
-        <div id="profiel-avatar" class="avatar">👤</div>
+        <div id="profiel-avatar" class="avatar"><svg class="ik" aria-hidden="true"><use href="#i-persoon"/></svg></div>
         <div>
           <h2 id="profiel-naam">Mijn profiel</h2>
           <p id="profiel-sub" class="gedempt"></p>
@@ -358,7 +358,7 @@
       <div class="kaart account-kaart" id="account-kaart" hidden>
         <!-- Nieuw wachtwoord kiezen (na de link uit de 'wachtwoord vergeten'-mail) -->
         <form id="account-herstel" hidden>
-          <h3>🔑 Kies een nieuw wachtwoord</h3>
+          <h3>Kies een nieuw wachtwoord</h3>
           <label class="veld-label" for="account-nieuw-wachtwoord">Nieuw wachtwoord</label>
           <input type="password" id="account-nieuw-wachtwoord" required minlength="8" autocomplete="new-password" placeholder="Minstens 8 tekens">
           <button type="submit">Wachtwoord opslaan</button>
@@ -367,14 +367,14 @@
         <!-- Ingelogd -->
         <div id="account-in" hidden>
           <div class="kaart-kop">
-            <h3>☁️ Mijn account</h3>
+            <h3>Mijn account</h3>
             <span id="sync-status" class="sync-status"></span>
           </div>
           <p class="gedempt">Ingelogd als <strong id="account-wie"></strong></p>
           <!-- Zondagmail aan/uit (supabase/functions/weekmail) -->
           <label class="schakel-rij" for="p-zondagmail">
             <span class="schakel-tekst">
-              <strong>📬 Zondagmail</strong>
+              <strong>Zondagmail</strong>
               <small>Elke zondagavond een kort overzicht van je beweegweek in je mailbox.</small>
             </span>
             <input type="checkbox" id="p-zondagmail" class="schakel-invoer" role="switch">
@@ -384,7 +384,7 @@
           <!-- Herinneringen op geplande dagen (herinneringen.js) -->
           <label class="schakel-rij" for="h-aan">
             <span class="schakel-tekst">
-              <strong>🔔 Herinneringen</strong>
+              <strong>Herinneringen</strong>
               <small>Een seintje op dagen waarop je iets plande en nog niet bewoog.</small>
             </span>
             <input type="checkbox" id="h-aan" class="schakel-invoer" role="switch">
@@ -405,14 +405,14 @@
 
             <div class="h-toestel">
               <p id="h-toestel-status" class="gedempt"></p>
-              <button type="button" id="h-push-aan" class="knop-rand-app" hidden>📲 Meldingen aanzetten op dit toestel</button>
+              <button type="button" id="h-push-aan" class="knop-rand-app" hidden><svg class="ik" aria-hidden="true"><use href="#i-telefoon"/></svg>Meldingen aanzetten op dit toestel</button>
               <button type="button" id="h-test" class="link-knop" hidden>Stuur een testmelding</button>
               <p id="h-ios-tip" class="gedempt klein-uitleg" hidden>Op een iPhone: zet de app eerst op je beginscherm (Delen → "Zet op beginscherm") en open hem van daaruit.</p>
             </div>
 
             <label class="h-vinkje"><input type="checkbox" id="h-mail" checked> Geen melding mogelijk? Stuur dan een mail.</label>
           </div>
-          <button type="button" class="pro-rij pro-open"><span>💎 MoveForPleasure Pro</span><span id="pro-rij-status" class="pro-lint">Binnenkort</span></button>
+          <button type="button" class="pro-rij pro-open"><span><svg class="ik" aria-hidden="true"><use href="#i-diamant"/></svg>MoveForPleasure Pro</span><span id="pro-rij-status" class="pro-lint">Binnenkort</span></button>
           <div class="account-knoppen">
             <button type="button" id="account-uitloggen" class="knop-rand-app">Uitloggen</button>
             <button type="button" id="account-verwijder" class="link-knop gevaar">Account verwijderen</button>
@@ -458,7 +458,7 @@
         <!-- Schakelaar: gewicht bijhouden is optioneel -->
         <label class="schakel-rij" for="p-gewicht">
           <span class="schakel-tekst">
-            <strong>⚖️ Gewicht bijhouden</strong>
+            <strong>Gewicht bijhouden</strong>
             <small id="p-gewicht-uitleg">Alleen als dit voor jou een persoonlijk doel is. We vragen eerst je toestemming; je kan die altijd intrekken.</small>
           </span>
           <input type="checkbox" id="p-gewicht" class="schakel-invoer" role="switch">
@@ -466,14 +466,14 @@
         </label>
 
         <button type="submit">Gegevens opslaan</button>
-        <p id="privacy-zin" class="gedempt klein-tekst">🔒 Je gegevens blijven op dit toestel.</p>
+        <p id="privacy-zin" class="gedempt klein-tekst">Je gegevens blijven op dit toestel.</p>
       </form>
 
       <!-- Back-up -->
       <div class="kaart">
         <h3>Mijn gegevens downloaden</h3>
         <p class="gedempt">Download een back-up van al je trainingen, je gewicht en je profiel.</p>
-        <button type="button" id="exporteer-knop" class="knop-rand-app">⬇️ Back-up downloaden</button>
+        <button type="button" id="exporteer-knop" class="knop-rand-app"><svg class="ik" aria-hidden="true"><use href="#i-download"/></svg>Back-up downloaden</button>
       </div>
       <p class="juridische-links gedempt">
         MoveForPleasure geeft geen medisch advies.<br>
@@ -491,7 +491,7 @@
       <!-- Stap 1: naam -->
       <form class="ob-stap" data-stap="1">
         <p class="ob-boven">Stap 1 van 3</p>
-        <h1 id="ob-titel" class="ob-titel">Fijn dat je er bent! 🧡</h1>
+        <h1 id="ob-titel" class="ob-titel">Fijn dat je er bent</h1>
         <p class="welkom-sub">Hoe mogen we je noemen?</p>
         <input type="text" id="ob-naam" maxlength="30" autocomplete="given-name" placeholder="Je voornaam" aria-label="Je voornaam">
         <button type="submit">Volgende</button>
@@ -515,12 +515,12 @@
         <p id="ob-dagen-uitleg" class="gedempt ob-uitleg"></p>
         <p class="ob-vraag">En wat doe je het liefst?</p>
         <div id="ob-sporten" class="ob-sporten" role="radiogroup" aria-label="Wat doe je het liefst?"></div>
-        <button type="button" id="ob-klaar">Maak mijn week ✨</button>
+        <button type="button" id="ob-klaar">Maak mijn week</button>
       </div>
 
       <!-- Klaar -->
       <div class="ob-stap" data-stap="4" hidden>
-        <div class="ob-feest" aria-hidden="true">🎉</div>
+        <div class="ob-feest" aria-hidden="true"><svg class="ik" aria-hidden="true"><use href="#i-vink"/></svg></div>
         <h1 id="ob-klaar-titel" class="ob-titel">Klaar!</h1>
         <p id="ob-klaar-tekst" class="welkom-sub"></p>
         <button type="button" id="ob-eerste-log">Log je eerste beweging</button>
@@ -536,7 +536,7 @@
     <div class="viering-kaart">
       <!-- Stap: aanzetten -->
       <div id="toestemming-aan">
-        <div class="viering-icoon">⚖️</div>
+        <div class="viering-icoon"><svg class="ik" aria-hidden="true"><use href="#i-weegschaal"/></svg></div>
         <h2 id="toestemming-titel">Gewicht bijhouden</h2>
         <p>Je lichaamsgewicht is een <strong>gezondheidsgegeven</strong>. Daarom vragen we eerst je toestemming.</p>
         <ul class="toestemming-punten">
@@ -553,7 +553,7 @@
       </div>
       <!-- Stap: uitzetten -->
       <div id="toestemming-uit" hidden>
-        <div class="viering-icoon">⚖️</div>
+        <div class="viering-icoon"><svg class="ik" aria-hidden="true"><use href="#i-weegschaal"/></svg></div>
         <h2>Gewicht bijhouden uitzetten</h2>
         <p>Wat wil je doen met je metingen?</p>
         <button type="button" id="toestemming-intrekken">Toestemming intrekken en metingen wissen</button>
@@ -566,8 +566,8 @@
   <!-- ===== Pro: wat er komt + "Ik wil Pro" (pro.js) ===== -->
   <div id="pro-venster" class="welkom-scherm pro-venster" hidden role="dialog" aria-modal="true" aria-labelledby="pro-titel">
     <div class="welkom-inhoud">
-      <button type="button" id="pro-sluit" class="pro-sluit" aria-label="Sluiten">✕</button>
-      <div class="pro-diamant groot" aria-hidden="true">💎</div>
+      <button type="button" id="pro-sluit" class="pro-sluit" aria-label="Sluiten"><svg class="ik" aria-hidden="true"><use href="#i-kruis"/></svg></button>
+      <div class="pro-diamant groot" aria-hidden="true"><svg class="ik" aria-hidden="true"><use href="#i-diamant"/></svg></div>
       <h1 id="pro-titel" class="ob-titel">MoveForPleasure Pro</h1>
       <p class="welkom-sub"><strong>Hou het écht vol</strong>: met een plan dat je ergens brengt, een vangnet voor drukke weken en je vrienden naast je.</p>
 
@@ -581,8 +581,8 @@
         </div>
         <p class="pro-bedrag"><strong id="pro-bedrag">€29,99</strong> <span id="pro-per">/ jaar</span></p>
         <p id="pro-onder" class="gedempt klein-uitleg"></p>
-        <p class="pro-proef">🎁 Eerst <strong>7 dagen gratis</strong> proberen</p>
-        <p class="gedempt klein-uitleg">Verwachte prijs, incl. btw. Je steunt een kleine, onafhankelijke Belgische app zonder reclame. 🇧🇪</p>
+        <p class="pro-proef"><svg class="ik" aria-hidden="true"><use href="#i-cadeau"/></svg><span>Eerst <strong>7 dagen gratis</strong> proberen</span></p>
+        <p class="gedempt klein-uitleg">Verwachte prijs, incl. btw. Je steunt een kleine, onafhankelijke Belgische app zonder reclame.</p>
       </div>
 
       <div class="pro-gratis">
@@ -591,22 +591,22 @@
       </div>
 
       <p id="pro-melding" class="account-melding goed" hidden></p>
-      <button type="button" id="pro-ja" class="pro-ja">💎 Ik wil Pro, hou me op de hoogte</button>
+      <button type="button" id="pro-ja" class="pro-ja">Ik wil Pro, hou me op de hoogte</button>
       <button type="button" id="pro-intrekken" class="ob-later" hidden>Toch niet, haal me van de lijst</button>
-      <p class="gedempt klein-uitleg">Je betaalt nu niets. Vroege interesse = korting bij de lancering. 🧡</p>
+      <p class="gedempt klein-uitleg">Je betaalt nu niets. Vroege interesse = korting bij de lancering.</p>
     </div>
   </div>
 
   <!-- ===== Uitnodiging als beweegmaatje aanvaarden (maatjes.js) ===== -->
   <div id="maatje-venster" class="viering maatje-venster" hidden role="dialog" aria-modal="true" aria-labelledby="maatje-titel">
     <div class="viering-kaart">
-      <div class="viering-icoon">👯</div>
+      <div class="viering-icoon"><svg class="ik" aria-hidden="true"><use href="#i-personen"/></svg></div>
       <h2 id="maatje-titel"></h2>
       <p id="maatje-uitleg"></p>
       <ul class="toestemming-punten">
         <li>Jullie zien van elkaar alleen: je voornaam, op welke dagen je deze week bewoog en je weekritme.</li>
         <li>Niet wat je deed, niet je gewicht, niet je e-mailadres.</li>
-        <li>Je kan elkaar aanmoedigen met 👏 💪 🔥 🧡, en altijd stoppen.</li>
+        <li>Je kan elkaar aanmoedigen, en altijd stoppen.</li>
       </ul>
       <button type="button" id="maatje-ja">Ja, word maatjes</button>
       <button type="button" id="maatje-nee" class="toestemming-annuleer">Nee, bedankt</button>
@@ -618,7 +618,7 @@
       <div id="viering-icoon" class="viering-icoon"></div>
       <h2 id="viering-titel"></h2>
       <p id="viering-tekst"></p>
-      <button id="viering-knop" type="button">Top! 🙌</button>
+      <button id="viering-knop" type="button">Top!</button>
     </div>
   </div>
 
@@ -627,34 +627,35 @@
 
   <!-- ===== Navigatiebalk onderaan (zoals een echte mobiele app) ===== -->
   <nav>
-    <button class="nav-knop actief" data-tab="vandaag">🏠<span>Vandaag</span></button>
-    <button class="nav-knop" data-tab="bewegen">➕<span>Bewegen</span></button>
-    <button class="nav-knop" data-tab="schema">📅<span>Planning</span></button>
-    <button class="nav-knop" data-tab="vooruitgang">📈<span>Vooruitgang</span></button>
+    <button class="nav-knop actief" data-tab="vandaag"><svg class="ik" aria-hidden="true"><use href="#i-huis"/></svg><span>Vandaag</span></button>
+    <button class="nav-knop" data-tab="bewegen"><svg class="ik" aria-hidden="true"><use href="#i-plus"/></svg><span>Bewegen</span></button>
+    <button class="nav-knop" data-tab="schema"><svg class="ik" aria-hidden="true"><use href="#i-kalender"/></svg><span>Planning</span></button>
+    <button class="nav-knop" data-tab="vooruitgang"><svg class="ik" aria-hidden="true"><use href="#i-grafiek"/></svg><span>Vooruitgang</span></button>
   </nav>
 
-  <!-- ?v=37 achter onze eigen bestanden: verhoog dit getal bij elke update
+  <!-- ?v=38 achter onze eigen bestanden: verhoog dit getal bij elke update
        (samen met CACHE_NAAM in sw.js), zodat telefoons alles tegelijk vernieuwen. -->
-  <script src="../config.js?v=37"></script>
+  <script src="../config.js?v=38"></script>
   <!-- Foutmeldingen automatisch doorsturen (laadt als eerste) -->
-  <script src="fouten.js?v=37"></script>
+  <script src="fouten.js?v=38"></script>
+  <script src="iconen.js?v=38"></script>
   <!-- Supabase (inloggen + online opslag). Lukt dit niet (offline), dan werkt de app gewoon lokaal verder. -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha256-iBavBNmRXbuhiC1vhPC0AtxAJoBjpj2cZtJPUvNxwmM=" crossorigin="anonymous"></script>
-  <script src="data.js?v=37"></script>
-  <script src="../weetjes.js?v=37"></script>
-  <script src="motivatie.js?v=37"></script>
-  <script src="berichten.js?v=37"></script>
-  <script src="profiel.js?v=37"></script>
-  <script src="cardio.js?v=37"></script>
-  <script src="planning.js?v=37"></script>
-  <script src="agenda.js?v=37"></script>
-  <script src="beweging.js?v=37"></script>
-  <script src="app.js?v=37"></script>
-  <script src="account.js?v=37"></script>
-  <script src="chat.js?v=37"></script>
-  <script src="onboarding.js?v=37"></script>
-  <script src="herinneringen.js?v=37"></script>
-  <script src="maatjes.js?v=37"></script>
-  <script src="pro.js?v=37"></script>
+  <script src="data.js?v=38"></script>
+  <script src="../weetjes.js?v=38"></script>
+  <script src="motivatie.js?v=38"></script>
+  <script src="berichten.js?v=38"></script>
+  <script src="profiel.js?v=38"></script>
+  <script src="cardio.js?v=38"></script>
+  <script src="planning.js?v=38"></script>
+  <script src="agenda.js?v=38"></script>
+  <script src="beweging.js?v=38"></script>
+  <script src="app.js?v=38"></script>
+  <script src="account.js?v=38"></script>
+  <script src="chat.js?v=38"></script>
+  <script src="onboarding.js?v=38"></script>
+  <script src="herinneringen.js?v=38"></script>
+  <script src="maatjes.js?v=38"></script>
+  <script src="pro.js?v=38"></script>
 </body>
 </html>

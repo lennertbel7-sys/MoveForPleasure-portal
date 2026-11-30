@@ -63,7 +63,7 @@ function tekenObDoelen() {
     knop.className = "doel-tegel" + (obKeuze.doel === optie.id ? " gekozen" : "");
     knop.setAttribute("role", "radio");
     knop.setAttribute("aria-checked", obKeuze.doel === optie.id);
-    knop.innerHTML = `<span class="doel-icoon">${optie.icoon}</span><span></span>`;
+    knop.innerHTML = `<span class="doel-icoon">${ikoon(optie.icoon)}</span><span></span>`;
     knop.lastChild.textContent = optie.naam;
     knop.onclick = () => { obKeuze.doel = optie.id; tekenObDoelen(); };
     vak.appendChild(knop);
@@ -95,7 +95,8 @@ function tekenObDagen() {
     knop.className = "ob-sport" + (obKeuze.sport === sport ? " gekozen" : "");
     knop.setAttribute("role", "radio");
     knop.setAttribute("aria-checked", obKeuze.sport === sport);
-    knop.textContent = `${sportIcoon(sport)} ${sport}`;
+    knop.innerHTML = ikoon(sportIkoonNaam(sport));
+    knop.append(sport);
     knop.onclick = () => { obKeuze.sport = sport; tekenObDagen(); };
     sporten.appendChild(knop);
   });
@@ -119,7 +120,7 @@ obEl("ob-klaar").addEventListener("click", () => {
 
   obEl("ob-klaar-titel").textContent = naam ? `Klaar, ${naam}!` : "Klaar!";
   obEl("ob-klaar-tekst").textContent = dagen.length
-    ? `We planden ${sportIcoon(obKeuze.sport)} ${obKeuze.sport.toLowerCase()} op ${opsomming(dagen.map(d => dagVoluit[d]))}. Past het niet? Pas het gewoon aan bij Planning.`
+    ? `We planden ${obKeuze.sport.toLowerCase()} op ${opsomming(dagen.map(d => dagVoluit[d]))}. Past het niet? Pas het gewoon aan bij Planning.`
     : "Je week staat klaar. Pas gerust aan wat je wil bij Planning.";
   toonObStap(4);
 });

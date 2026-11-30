@@ -9,10 +9,10 @@
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const categorieInfo = {
-  motivatie: { icoon: "💪", naam: "Motivatie" },
-  weetje:    { icoon: "💡", naam: "Weetje" },
-  tip:       { icoon: "🎯", naam: "Tip" },
-  nieuws:    { icoon: "📣", naam: "Nieuws" }
+  motivatie: { icoon: "", naam: "Motivatie" },
+  weetje:    { icoon: "", naam: "Weetje" },
+  tip:       { icoon: "", naam: "Tip" },
+  nieuws:    { icoon: "", naam: "Nieuws" }
 };
 
 const $ = (id) => document.getElementById(id);
@@ -71,14 +71,14 @@ async function laadCijfers() {
   const { data, error } = await db.rpc("admin_cijfers");
   if (error) { $("admin-cijfers").textContent = "Cijfers konden niet geladen worden."; return; }
   const tegels = [
-    ["👥", data.gebruikers, "accounts"],
-    ["✉️", data.bevestigd, "bevestigd"],
-    ["🌱", data.nieuw_7d, "nieuw (7 dagen)"],
-    ["🔥", data.actief_7d, "actief (7 dagen)"],
-    ["📝", data.wachtlijst, "op de wachtlijst"],
+    ["personen", data.gebruikers, "accounts"],
+    ["mail", data.bevestigd, "bevestigd"],
+    ["plus", data.nieuw_7d, "nieuw (7 dagen)"],
+    ["activiteit", data.actief_7d, "actief (7 dagen)"],
+    ["klok", data.wachtlijst, "op de wachtlijst"],
   ];
   $("admin-cijfers").innerHTML = tegels.map(([icoon, getal, label]) =>
-    `<div class="cijfer-tegel"><span>${icoon}</span><strong>${getal}</strong><small>${label}</small></div>`
+    `<div class="cijfer-tegel"><span>${ikoon(icoon)}</span><strong>${getal}</strong><small>${label}</small></div>`
   ).join("");
 }
 
@@ -91,10 +91,10 @@ function maakKaart(b) {
   kop.className = "bericht-kop";
   const label = document.createElement("span");
   label.className = "bericht-label";
-  label.textContent = `${info.icoon} ${info.naam}`;
+  label.textContent = info.naam;
   const datum = document.createElement("span");
   datum.className = "bericht-datum";
-  datum.textContent = (b.vastgepind ? "📌 " : "") +
+  datum.textContent = (b.vastgepind ? "Vastgepind · " : "") +
     new Date(b.gepubliceerd_op).toLocaleString("nl-BE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   kop.append(label, datum);
   const titel = document.createElement("h3");
@@ -137,7 +137,7 @@ function vernieuwVoorbeeld() {
 ["b-titel", "b-tekst", "b-vastgepind", "b-moment"].forEach(id => $(id).addEventListener("input", vernieuwVoorbeeld));
 document.querySelectorAll("input[name=categorie]").forEach(r => r.addEventListener("change", vernieuwVoorbeeld));
 
-// 🎲 Willekeurig weetje: vult titel en tekst in, klik nog eens voor een ander
+// Willekeurig weetje: vult titel en tekst in, klik nog eens voor een ander
 $("weetje-knop").addEventListener("click", () => {
   const w = willekeurigWeetje($("b-titel").value);
   document.querySelector("input[name=categorie][value=weetje]").checked = true;
@@ -199,7 +199,7 @@ $("bericht-formulier").addEventListener("submit", async (e) => {
     return melding("Opslaan mislukt: " + error.message, true);
   }
   const ingepland = new Date(gegevens.gepubliceerd_op) > new Date();
-  melding(bewerkId ? "Wijzigingen opgeslagen ✓" : ingepland ? "Bericht ingepland ✓" : "Bericht gepubliceerd ✓ Iedereen ziet het nu.");
+  melding(bewerkId ? "Wijzigingen opgeslagen." : ingepland ? "Bericht ingepland." : "Bericht gepubliceerd. Iedereen ziet het nu.");
   resetFormulier();
   await laadBerichten();
 });
@@ -234,10 +234,10 @@ async function laadBerichten() {
     balk.appendChild(status);
 
     const acties = [
-      ["✏️ Bewerken", () => bewerk(b)],
-      [b.vastgepind ? "Losmaken" : "📌 Vastpinnen", () => wijzig(b.id, { vastgepind: !b.vastgepind })],
-      [b.zichtbaar ? "🙈 Verbergen" : "👁️ Tonen", () => wijzig(b.id, { zichtbaar: !b.zichtbaar })],
-      ["🗑️ Verwijderen", () => verwijder(b), "gevaar"]
+      ["Bewerken", () => bewerk(b)],
+      [b.vastgepind ? "Losmaken" : "Vastpinnen", () => wijzig(b.id, { vastgepind: !b.vastgepind })],
+      [b.zichtbaar ? "Verbergen" : "Tonen", () => wijzig(b.id, { zichtbaar: !b.zichtbaar })],
+      ["Verwijderen", () => verwijder(b), "gevaar"]
     ];
     acties.forEach(([tekst, actie, extra]) => {
       const knop = document.createElement("button");
@@ -298,7 +298,7 @@ $("weekmail-voorbeeld").addEventListener("click", async () => {
       headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: `Bearer ${data.session?.access_token ?? ""}` },
       body: JSON.stringify({ voorbeeld: true })
     });
-    melding.textContent = (r.ok ? "✓ " : "") + await r.text();
+    melding.textContent = (r.ok ? "" : "") + await r.text();
     if (!r.ok) melding.className = "melding fout";
   } catch (fout) {
     melding.textContent = "Niet gelukt: " + fout.message;

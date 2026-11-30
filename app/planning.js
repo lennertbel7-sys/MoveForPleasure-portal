@@ -10,27 +10,27 @@
 // ============================================================
 
 const doelOpties = [
-  { id: "volhouden", icoon: "🌱", naam: "Een gewoonte opbouwen" },
-  { id: "fit",       icoon: "⚡", naam: "Fitter en energieker" },
-  { id: "conditie",  icoon: "❤️", naam: "Betere conditie" },
-  { id: "sterker",   icoon: "💪", naam: "Sterker worden" },
-  { id: "afvallen",  icoon: "⚖️", naam: "Gewicht verliezen" },
+  { id: "volhouden", icoon: "zon", naam: "Een gewoonte opbouwen" },
+  { id: "fit",       icoon: "bliksem", naam: "Fitter en energieker" },
+  { id: "conditie",  icoon: "hart", naam: "Betere conditie" },
+  { id: "sterker",   icoon: "halter", naam: "Sterker worden" },
+  { id: "afvallen",  icoon: "weegschaal", naam: "Gewicht verliezen" },
 ];
 
 const weekdoelUitleg = {
-  1: "Mooi begin! Eén keer per week is al beter dan niets. 🌱",
+  1: "Mooi begin! Eén keer per week is al beter dan niets.",
   2: "Twee dagen: haalbaar en een goede basis.",
-  3: "Drie dagen: de gulden middenweg. Een sterke keuze! 💪",
+  3: "Drie dagen: de gulden middenweg. Een sterke keuze.",
   4: "Vier dagen: lekker actief bezig.",
-  5: "Vijf dagen: beweging wordt echt deel van je leven. 🔥",
+  5: "Vijf dagen: beweging wordt echt deel van je leven.",
   6: "Zes dagen: indrukwekkend! Gun jezelf wel één rustdag.",
-  7: "Elke dag bewegen! Een wandeling telt ook. 🚶",
+  7: "Elke dag bewegen! Een wandeling telt ook.",
 };
 
 // Sporten die je kan plannen: krachttraining + alle sporten uit cardio.js
-const planSporten = [{ naam: "Krachttraining", icoon: "🏋️" }]
+const planSporten = [{ naam: "Krachttraining", icoon: "halter" }]
   .concat(Object.keys(sportInfo).map(naam => ({ naam, icoon: sportInfo[naam].icoon })));
-const sportIcoon = (naam) => (planSporten.find(s => s.naam === naam) || { icoon: "🏅" }).icoon;
+const sportIcoon = (naam) => (planSporten.find(s => s.naam === naam) || { icoon: sportIkoonNaam(naam) }).icoon;
 
 const plEl = (id) => document.getElementById(id);
 let openDag = null; // dag waarvan het "plan iets"-formulier open staat
@@ -40,9 +40,9 @@ function vandaagDag() {
   return WEEKDAGEN[(new Date().getDay() + 6) % 7];
 }
 
-// "🚶 Wandelen · 30 min · 18:00"
+// "Wandelen · 30 min · 18:00"
 function planTekst(item) {
-  const delen = [`${sportIcoon(item.sport)} ${item.sport === "Anders" && item.notitie ? item.notitie : item.sport}`];
+  const delen = [item.sport === "Anders" && item.notitie ? item.notitie : item.sport];
   if (item.minuten) delen.push(`${item.minuten} min`);
   if (item.tijd) delen.push(item.tijd);
   return delen.join(" · ");
@@ -58,7 +58,7 @@ function tekenDoel() {
     knop.className = "doel-tegel" + (profiel.doel === optie.id ? " gekozen" : "");
     knop.setAttribute("role", "radio");
     knop.setAttribute("aria-checked", profiel.doel === optie.id);
-    knop.innerHTML = `<span class="doel-icoon">${optie.icoon}</span><span></span>`;
+    knop.innerHTML = `<span class="doel-icoon">${ikoon(optie.icoon)}</span><span></span>`;
     knop.lastChild.textContent = optie.naam;
     knop.onclick = () => kiesDoel(optie.id);
     tegels.appendChild(knop);
@@ -81,7 +81,7 @@ function tekenDoel() {
     knop.onclick = () => {
       bewaarWeekdoel(n);
       vernieuwAlles();
-      toonToast(`🎯 Je weekritme: ${n} ${n === 1 ? "dag" : "dagen"} bewegen`);
+      toonToast(`Je weekritme: ${n} ${n === 1 ? "dag" : "dagen"} bewegen`);
     };
     keuze.appendChild(knop);
   }
@@ -97,13 +97,13 @@ function kiesDoel(id) {
   }
   bewaarProfiel(nieuw);
   vernieuwAlles();
-  if (nieuw.doel) toonToast("🎯 Doel opgeslagen!" + extra);
+  if (nieuw.doel) toonToast("Doel opgeslagen." + extra);
 }
 
 plEl("doel-tekst").addEventListener("change", (e) => {
   bewaarProfiel({ ...profiel, doelTekst: e.target.value.trim() });
   vernieuwAlles();
-  toonToast("🎯 Doel opgeslagen!");
+  toonToast("Doel opgeslagen.");
 });
 plEl("doel-datum").addEventListener("change", (e) => {
   bewaarProfiel({ ...profiel, doelDatum: e.target.value || null });
@@ -120,13 +120,13 @@ function tekenPlanning() {
   const gepland = geplandeDagen();
   const status = plEl("planning-status");
   if (gepland === 0) {
-    status.textContent = `Nog niets gepland. Je weekritme is ${weekdoel} ${weekdoel === 1 ? "dag" : "dagen"}: tik op "✨ Stel mijn week voor" of plan zelf per dag.`;
+    status.textContent = `Nog niets gepland. Je weekritme is ${weekdoel} ${weekdoel === 1 ? "dag" : "dagen"}: tik op "Stel mijn week voor" of plan zelf per dag.`;
     status.dataset.toestand = "leeg";
   } else if (gepland < weekdoel) {
     status.textContent = `Je plande ${gepland} van je ${weekdoel} beweegdagen. Nog ${weekdoel - gepland} te gaan!`;
     status.dataset.toestand = "bijna";
   } else {
-    status.textContent = `✅ Top! ${gepland} beweegdagen gepland, je weekritme (${weekdoel}) is haalbaar.`;
+    status.textContent = `${gepland} beweegdagen gepland, je weekritme (${weekdoel}) is haalbaar.`;
     status.dataset.toestand = "klaar";
   }
 
@@ -158,7 +158,7 @@ function tekenPlanning() {
     if (!schema[dag].length && openDag !== dag) {
       const rust = document.createElement("p");
       rust.className = "plan-rust";
-      rust.textContent = "Rustdag 😌";
+      rust.textContent = "Rustdag";
       kaart.appendChild(rust);
     }
 
@@ -167,7 +167,8 @@ function tekenPlanning() {
       rij.className = "plan-item";
       const tekst = document.createElement("span");
       tekst.className = "plan-item-tekst";
-      tekst.textContent = planTekst(item);
+      tekst.innerHTML = ikoon(sportIkoonNaam(item.sport), "sport-ik");
+      tekst.append(planTekst(item));
       rij.appendChild(tekst);
       if (item.notitie && item.sport !== "Anders") {
         const notitie = document.createElement("small");
@@ -178,7 +179,7 @@ function tekenPlanning() {
       wis.type = "button";
       wis.className = "plan-wis";
       wis.setAttribute("aria-label", "Verwijderen");
-      wis.textContent = "✕";
+      wis.innerHTML = ikoon("kruis");
       wis.onclick = () => {
         bewaarSchema({ ...schema, [dag]: schema[dag].filter(x => x.id !== item.id) });
         vernieuwAlles();
@@ -208,7 +209,7 @@ function maakPlanFormulier(dag) {
   planSporten.forEach(s => {
     const optie = document.createElement("option");
     optie.value = s.naam;
-    optie.textContent = `${s.icoon} ${s.naam}`;
+    optie.textContent = s.naam;
     keuze.appendChild(optie);
   });
   keuze.value = favorieteSport();
@@ -226,7 +227,7 @@ function maakPlanFormulier(dag) {
     bewaarSchema({ ...schema, [dag]: lijst });
     openDag = null;
     vernieuwAlles();
-    toonToast(`📅 Gepland op ${dagNamenVoluit[dag].toLowerCase()}!`);
+    toonToast(`Gepland op ${dagNamenVoluit[dag].toLowerCase()}.`);
   });
   setTimeout(() => form.querySelector(".pf-minuten").focus(), 0);
   return form;
@@ -241,7 +242,7 @@ function favorieteSport() {
   return top ? top[0] : "Wandelen";
 }
 
-// "✨ Stel mijn week voor": vult lege dagen tot je weekritme, goed verspreid
+// "Stel mijn week voor": vult lege dagen tot je weekritme, goed verspreid
 const spreiding = {
   1: ["wo"], 2: ["di", "za"], 3: ["ma", "wo", "za"], 4: ["ma", "wo", "vr", "zo"],
   5: ["ma", "di", "do", "vr", "zo"], 6: ["ma", "di", "wo", "do", "vr", "za"], 7: WEEKDAGEN,
@@ -268,8 +269,8 @@ function vulWeekVoor(sport = favorieteSport()) {
 }
 
 plEl("vul-week").addEventListener("click", () => {
-  if (!vulWeekVoor().length) { toonToast("✅ Je week staat al vol genoeg. Goed bezig!"); return; }
-  toonToast("✨ Voorstel klaar! Pas gerust aan wat je wil.");
+  if (!vulWeekVoor().length) { toonToast("Je week staat al vol genoeg. Goed bezig."); return; }
+  toonToast("Voorstel klaar. Pas gerust aan wat je wil.");
 });
 
 // ===================== Vandaag-scherm =====================
@@ -281,7 +282,8 @@ function vernieuwPlanningVandaag() {
   if (optie || profiel.doelTekst) {
     const p = document.createElement("p");
     p.className = "vandaag-doel-tekst";
-    p.textContent = `${optie ? optie.icoon : "🎯"} ${profiel.doelTekst || optie.naam}`;
+    p.innerHTML = ikoon(optie ? optie.icoon : "doel");
+    p.append(profiel.doelTekst || optie.naam);
     if (profiel.doelDatum) {
       const dagen = Math.ceil((new Date(profiel.doelDatum + "T12:00:00") - new Date(vandaagTekst() + "T12:00:00")) / 86400000);
       const nog = document.createElement("span");
@@ -294,7 +296,7 @@ function vernieuwPlanningVandaag() {
     const knop = document.createElement("button");
     knop.type = "button";
     knop.className = "doel-instellen";
-    knop.textContent = "🎯 Stel je doel in →";
+    knop.innerHTML = ikoon("doel") + "Stel je doel in";
     knop.onclick = () => toonTab("schema");
     doelVak.appendChild(knop);
   }
@@ -306,7 +308,7 @@ function vernieuwPlanningVandaag() {
   if (!items.length) {
     const p = document.createElement("p");
     p.className = "gedempt";
-    p.textContent = "Niets gepland vandaag. Zin in iets spontaans? Elke beweging telt! 🙂";
+    p.textContent = "Niets gepland vandaag. Zin in iets spontaans? Elke beweging telt.";
     vak.appendChild(p);
     return;
   }
@@ -319,12 +321,13 @@ function vernieuwPlanningVandaag() {
     const rij = document.createElement("div");
     rij.className = "vandaag-plan" + (gedaan ? " gedaan" : "");
     const tekst = document.createElement("span");
-    tekst.textContent = planTekst(item);
+    tekst.innerHTML = ikoon(sportIkoonNaam(item.sport), "sport-ik");
+    tekst.append(planTekst(item));
     rij.appendChild(tekst);
     if (gedaan) {
       const v = document.createElement("span");
       v.className = "vandaag-plan-gedaan";
-      v.textContent = "✅ Gedaan!";
+      v.innerHTML = ikoon("vink") + "Gedaan";
       rij.appendChild(v);
     } else {
       const knop = document.createElement("button");

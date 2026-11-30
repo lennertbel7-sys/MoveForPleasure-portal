@@ -3,34 +3,34 @@
 //
 // Je mag elke beweging zelf intypen. Voor bekende sporten weten we
 // welk icoon erbij hoort en hoe we het "aantal" per ronde noemen
-// (sprongen, treden, reps…). Onbekende bewegingen krijgen 🏅.
+// (sprongen, treden, reps…). Onbekende bewegingen krijgen een algemeen icoon.
 //
 // Rondes zijn optioneel. Een ronde = tijd (min:sec) + aantal.
 // Voorbeeld touwspringen: 5 rondes van 1:00 met 120 sprongen.
 // ============================================================
 
 const sportInfo = {
-  Hardlopen:    { icoon: "🏃", km: true,  aantal: "meter" },
-  Fietsen:      { icoon: "🚴", km: true,  aantal: "aantal" },
-  Wandelen:     { icoon: "🚶", km: true,  aantal: "aantal" },
-  Zwemmen:      { icoon: "🏊", km: true,  aantal: "banen",    tellen: true },
-  Traplopen:    { icoon: "🪜", km: false, aantal: "treden",   tellen: true },
-  Touwspringen: { icoon: "🪢", km: false, aantal: "sprongen", tellen: true },
-  HYROX:        { icoon: "⚡", km: true,  aantal: "reps" },
-  Padel:        { icoon: "🎾", km: false, aantal: "games" },
-  CrossFit:     { icoon: "💥", km: false, aantal: "reps" },
-  Yoga:         { icoon: "🧘", km: false, aantal: "aantal" },
-  Dansen:       { icoon: "💃", km: false, aantal: "aantal" },
-  Krachttraining: { icoon: "🏋️", km: false, aantal: "reps" },
-  Tennis:       { icoon: "🎾", km: false, aantal: "games" },
-  Voetbal:      { icoon: "⚽", km: true,  aantal: "aantal" },
-  Anders:       { icoon: "🏅", km: true,  aantal: "aantal" }
+  Hardlopen:    { icoon: "lopen", km: true,  aantal: "meter" },
+  Fietsen:      { icoon: "fiets", km: true,  aantal: "aantal" },
+  Wandelen:     { icoon: "wandelen", km: true,  aantal: "aantal" },
+  Zwemmen:      { icoon: "water", km: true,  aantal: "banen",    tellen: true },
+  Traplopen:    { icoon: "trap", km: false, aantal: "treden",   tellen: true },
+  Touwspringen: { icoon: "touw", km: false, aantal: "sprongen", tellen: true },
+  HYROX:        { icoon: "bliksem", km: true,  aantal: "reps" },
+  Padel:        { icoon: "racket", km: false, aantal: "games" },
+  CrossFit:     { icoon: "halter", km: false, aantal: "reps" },
+  Yoga:         { icoon: "activiteit", km: false, aantal: "aantal" },
+  Dansen:       { icoon: "activiteit", km: false, aantal: "aantal" },
+  Krachttraining: { icoon: "halter", km: false, aantal: "reps" },
+  Tennis:       { icoon: "racket", km: false, aantal: "games" },
+  Voetbal:      { icoon: "activiteit", km: true,  aantal: "aantal" },
+  Anders:       { icoon: "activiteit", km: true,  aantal: "aantal" }
 };
 
 // Hoofdletters maken niet uit: "wandelen" = "Wandelen"
 function infoVoor(type) {
   const sleutel = Object.keys(sportInfo).find(k => k.toLowerCase() === String(type || "").trim().toLowerCase());
-  return sleutel ? sportInfo[sleutel] : { icoon: "🏅", km: true, aantal: "aantal" };
+  return sleutel ? sportInfo[sleutel] : { icoon: sportIkoonNaam(type), km: true, aantal: "aantal" };
 }
 
 // "1:05" uit 65 seconden
@@ -41,7 +41,7 @@ function tijdTekst(seconden) {
 }
 
 // Eén regel tekst voor een cardio-item (gebruikt in de lijsten).
-// Minuten zijn optioneel: "🪜 Traplopen — 300 treden" kan ook.
+// Minuten zijn optioneel: "Traplopen — 300 treden" kan ook.
 function cardioTekst(c) {
   const info = infoVoor(c.type);
   const hoofd = [];
@@ -55,12 +55,12 @@ function cardioTekst(c) {
   } else if (c.aantal) {
     delen.push(`${c.aantal.toLocaleString("nl-BE")} ${info.aantal}`);
   }
-  return `${info.icoon} ${c.type}` + (delen.length ? ` — ${delen.join(" · ")}` : "");
+  return `${c.type}` + (delen.length ? ` — ${delen.join(" · ")}` : "");
 }
 
 // Eén regel tekst voor een krachtoefening
 function krachtTekst(w) {
-  let tekst = `🏋️ ${w.oefening} — ${w.sets}×${w.reps}`;
+  let tekst = `${w.oefening} — ${w.sets}×${w.reps}`;
   if (w.gewicht) tekst += ` @ ${w.gewicht} kg`;
   if (w.minuten) tekst += `, ${w.minuten} min`;
   return tekst;
@@ -102,7 +102,7 @@ function maakRonde(vorige) {
       <input type="number" class="r-sec" inputmode="numeric" min="0" max="59" placeholder="00" aria-label="Seconden">
     </div>
     <input type="number" class="r-aantal" inputmode="numeric" min="0" max="100000" aria-label="Aantal">
-    <button type="button" class="ronde-wis" aria-label="Ronde verwijderen">✕</button>`;
+    <button type="button" class="ronde-wis" aria-label="Ronde verwijderen"><svg class="ik" aria-hidden="true"><use href="#i-kruis"/></svg></button>`;
   rij.querySelector(".r-aantal").placeholder = infoVoor(watVeld.value).aantal;
 
   // Nieuwe ronde neemt de waarden van de vorige over: sneller invullen

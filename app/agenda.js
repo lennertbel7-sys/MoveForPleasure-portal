@@ -106,7 +106,7 @@ function tekenAgenda(vak) {
     const terug = document.createElement("button");
     terug.type = "button";
     terug.className = "agenda-vandaag";
-    terug.textContent = "↩ Terug naar vandaag";
+    terug.textContent = "Terug naar vandaag";
     terug.addEventListener("click", () => kiesDatum(vandaag));
     vak.appendChild(terug);
   }

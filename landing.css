@@ -5,22 +5,22 @@
    ============================================================ */
 
 :root {
-  --bg: #140c1b;
-  --bg-alt: #1a1024;
-  --kaart: #241730;
-  --kaart-hover: #2c1c39;
-  --rand: rgba(255, 255, 255, 0.08);
-  --rand-sterk: rgba(255, 255, 255, 0.14);
-  --tekst: #fbf0f4;
-  --tekst-zacht: #c2adbb;
-  --tekst-gedempt: #8f7889;
-  --groen: #ff7a3d;
-  --groen-donker: #ef6328;
-  --blauw: #ff4f8b;
-  --rood: #ff7a7a;
-  --verloop: linear-gradient(90deg, #ff7a3d, #ff4f8b);
-  --radius: 16px;
-  --schaduw: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --bg: #0f0e12;
+  --bg-alt: #131216;
+  --kaart: #18171c;
+  --kaart-hover: #1d1c22;
+  --rand: #26242b;
+  --rand-sterk: #34313b;
+  --tekst: #f2f0f4;
+  --tekst-zacht: #c4c0ca;
+  --tekst-gedempt: #8f8a96;
+  --groen: #ff6b2c;          /* accentkleur (oude naam bewaard) */
+  --groen-donker: #f05a1a;
+  --blauw: #ff6b2c;
+  --rood: #f2555a;
+  --verloop: #ff6b2c;        /* geen verlopen meer: één heldere accentkleur */
+  --radius: 14px;
+  --schaduw: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,7 +28,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
 body {
-  font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background: var(--bg);
   color: var(--tekst);
   line-height: 1.6;
@@ -358,3 +358,86 @@ h3 { font-size: 1.08rem; font-weight: 650; margin-bottom: 8px; letter-spacing: -
   .missie { margin-top: 40px; }
 }
 .samen-privacy { font-size: 0.92rem; opacity: 0.85; margin: 4px 0 18px; }
+
+/* ============================================================
+   ONTWERPSYSTEEM v2 — strak en rustig (zelfde stijl als de app)
+   ============================================================ */
+.ik { width: 1.15em; height: 1.15em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; }
+li .ik, p .ik, span .ik, .zwevend .ik { margin-right: 0.45em; }
+
+/* Koppen: strakker, geen kleurverloop in tekst */
+.verloop { background: none; -webkit-text-fill-color: currentColor; color: var(--tekst-gedempt); }
+h1 { font-weight: 750; letter-spacing: -0.035em; }
+h2 { font-weight: 700; letter-spacing: -0.025em; }
+.gloed { background: radial-gradient(520px 320px at 30% 35%, rgba(255, 107, 44, 0.10), transparent 70%); }
+.pil { color: var(--tekst-zacht); background: var(--kaart); border-color: var(--rand-sterk); letter-spacing: 0.01em; }
+.bovenschrift { color: var(--tekst-gedempt); font-size: 0.75rem; letter-spacing: 0.14em; }
+
+/* Knoppen: effen, zonder gloed */
+.btn { color: #0f0e12; border-radius: 10px; }
+.btn.btn-rand { color: var(--tekst); }
+.btn:hover { box-shadow: none; transform: none; }
+.btn-rand { color: var(--tekst); }
+
+.vertrouwen li { display: inline-flex; align-items: center; }
+.vertrouwen .ik { color: var(--groen); }
+
+/* Telefoon-mockup in de nieuwe app-stijl */
+.telefoon { background: #1a191e; transform: none; border-radius: 42px; }
+.telefoon-notch { background: #0f0e12; }
+.scherm { background: #0f0e12; }
+.streak { color: var(--groen); display: inline-flex; align-items: center; }
+.mini-kaart { background: #18171c; border-color: #26242b; }
+.mini-kaart small { color: var(--tekst-gedempt); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.62rem; font-weight: 600; }
+.mini-kaart p { display: flex; align-items: center; }
+.mini-kaart .ik, .mini-rij .ik { color: var(--groen); }
+.mini-balk { background: #26242b; }
+.mini-balk div { background: var(--groen); }
+.mini-rij { border-top-color: #26242b; }
+.mini-rij span { display: inline-flex; align-items: center; }
+.mini-rij em { color: var(--tekst-gedempt); }
+.mini-nav { opacity: 1; color: var(--tekst-gedempt); border-top: 1px solid #26242b; margin-top: 4px; padding-top: 10px; }
+.mini-nav .actief { color: var(--groen); }
+.zwevend { background: rgba(24, 23, 28, 0.92); display: inline-flex; align-items: center; }
+.zwevend .ik { color: var(--groen); }
+
+/* Kaarten: vlak, iconen in een rustig vakje */
+.functie:hover, .pijler:hover { border-color: var(--rand-sterk); background: var(--kaart-hover); transform: none; }
+.functie-icoon, .pijler-icoon {
+  width: 44px; height: 44px; border-radius: 11px; font-size: 1rem;
+  background: rgba(255, 107, 44, 0.1); border: 1px solid rgba(255, 107, 44, 0.22); color: var(--groen);
+}
+.functie-icoon .ik, .pijler-icoon .ik { width: 22px; height: 22px; margin: 0; }
+.pijler { text-align: left; }
+.pijler-icoon { margin: 0 0 16px; }
+.stap-nr { background: transparent; border: 1px solid var(--rand-sterk); color: var(--groen); font-weight: 700; font-variant-numeric: tabular-nums; }
+.missie { color: var(--tekst); }
+
+/* Samen bewegen */
+.samen-figuren { display: flex; justify-content: center; gap: 14px; color: var(--groen); font-size: 1rem; letter-spacing: 0; }
+.samen-figuren .ik { width: 30px; height: 30px; margin: 0; }
+.samen-privacy { display: inline-flex; align-items: flex-start; gap: 8px; text-align: left; }
+.samen-privacy .ik { margin: 3px 0 0; color: var(--groen); }
+
+/* Prijzen */
+.prijs-pro { background: var(--kaart); border-color: rgba(255, 107, 44, 0.6); box-shadow: none; }
+.lint { background: var(--groen); color: #0f0e12; }
+.schakel.actief { background: var(--tekst); color: #0f0e12; }
+.schakel.actief .korting { color: #c2410c; }
+.vinkjes li::before { background: none; color: var(--groen); font-size: 0.85rem; }
+.bedrag { font-variant-numeric: tabular-nums; }
+
+/* Wachtlijst */
+.cta-blok { background: var(--kaart); border-color: var(--rand-sterk); }
+.formulier select option { background: #18171c; }
+.formulier input:focus, .formulier select:focus, .formulier textarea:focus { box-shadow: 0 0 0 3px rgba(255, 107, 44, 0.18); }
+.spinner { border-color: rgba(15, 14, 18, 0.3); border-top-color: #0f0e12; }
+.gelukt-icoon { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 107, 44, 0.12); color: var(--groen); font-size: 1rem; }
+.gelukt-icoon .ik { width: 30px; height: 30px; margin: 0; }
+.topbalk { background: rgba(15, 14, 18, 0.7); }
+.topbalk.gescrold { background: rgba(15, 14, 18, 0.88); }
+.skip { color: #0f0e12; }
+.telefoon { text-align: left; }
+.scherm-kop strong { font-size: 0.88rem; }
+.streak { white-space: nowrap; }
+.mini-rij span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

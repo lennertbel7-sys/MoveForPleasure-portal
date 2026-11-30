@@ -259,8 +259,8 @@ function toonAccount() {
   document.body.classList.toggle("welkom-open", !el("welkom-scherm").hidden);
   if (ingelogd) el("account-wie").textContent = gebruiker.email;
   el("privacy-zin").textContent = ingelogd
-    ? "🔒 Veilig bewaard in de EU. Je trainingen zijn privé: wij zien alleen je naam, e-mail en hoe vaak je bewoog, om je te kunnen helpen."
-    : "🔒 Je gegevens blijven op dit toestel.";
+    ? "Veilig bewaard in de EU. Je trainingen zijn privé: wij zien alleen je naam, e-mail en hoe vaak je bewoog, om je te kunnen helpen."
+    : "Je gegevens blijven op dit toestel.";
   toonSyncStatus();
 }
 
@@ -272,10 +272,10 @@ function toonSyncStatus(toestand) {
     else toestand = laadMeta().teVersturen.length ? "bezig" : "klaar";
   }
   const teksten = {
-    klaar: "✅ Alles bewaard",
-    bezig: "⏳ Bezig met bewaren…",
-    offline: "📴 Offline: wordt later bewaard",
-    fout: "⚠️ Nog niet bewaard, we proberen het later opnieuw",
+    klaar: "Alles bewaard",
+    bezig: "Bezig met bewaren…",
+    offline: "Offline: wordt later bewaard",
+    fout: "Nog niet bewaard, we proberen het later opnieuw",
   };
   s.textContent = teksten[toestand];
   s.dataset.toestand = toestand;
@@ -320,7 +320,7 @@ if (db) {
       else if (data.user && data.user.identities && data.user.identities.length === 0) melding = "Er bestaat al een account met dit e-mailadres. Kies 'Inloggen'.";
       else if (!data.session) {
         // Bevestiging per mail nodig: daarna kan je inloggen
-        melding = "📬 Bijna klaar! Klik op de link in de mail die we je stuurden om je account te bevestigen.";
+        melding = "Bijna klaar! Klik op de link in de mail die we je stuurden om je account te bevestigen.";
         soort = "goed";
         zetModus("in");
       }
@@ -337,7 +337,7 @@ if (db) {
     const email = el("account-email").value.trim();
     if (!email) { toonMelding("Vul eerst je e-mailadres in.", "fout"); return; }
     const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: terugAdres });
-    toonMelding(error ? vertaalFout(error) : "📬 Check je mailbox: we stuurden je een link om een nieuw wachtwoord te kiezen.", error ? "fout" : "goed");
+    toonMelding(error ? vertaalFout(error) : "Check je mailbox: we stuurden je een link om een nieuw wachtwoord te kiezen.", error ? "fout" : "goed");
   });
 
   el("account-herstel").addEventListener("submit", async (e) => {
@@ -347,7 +347,7 @@ if (db) {
     el("account-herstel").hidden = true;
     toonAccount();
     toonTab("vandaag");
-    toonToast("🔑 Nieuw wachtwoord opgeslagen!");
+    toonToast("Nieuw wachtwoord opgeslagen.");
   });
 
   el("account-uitloggen").addEventListener("click", async () => {
@@ -369,7 +369,7 @@ if (db) {
     if (error) { alert(vertaalFout(error)); return; }
     await db.auth.signOut();
     wisLokaleData();
-    alert("Je account en gegevens zijn gewist. Bedankt dat je met ons bewoog! 🧡");
+    alert("Je account en gegevens zijn gewist. Bedankt dat je met ons bewoog.");
     location.reload();
   });
 
@@ -404,7 +404,7 @@ if (db) {
           startOnboardingIndienNodig();
           return;
         }
-        if (eersteKeer && gebeurtenis !== "INITIAL_SESSION") toonToast("☁️ Ingelogd! Je beweging staat nu veilig online.");
+        if (eersteKeer && gebeurtenis !== "INITIAL_SESSION") toonToast("Ingelogd. Je beweging staat nu veilig online.");
       }, 0);
     }
   });
@@ -421,7 +421,7 @@ if (db) {
   const alIngelogd = Object.keys(localStorage).some(k => k.startsWith("sb-") && k.endsWith("-auth-token"));
   if (!alIngelogd) {
     authBekend = true;
-    toonMelding("📴 Voor je eerste keer inloggen heb je internet nodig. Daarna werkt de app ook offline.", "info");
+    toonMelding("Voor je eerste keer inloggen heb je internet nodig. Daarna werkt de app ook offline.", "info");
     el("account-formulier").hidden = true;
     el("account-modus-nieuw").parentElement.hidden = true;
   }

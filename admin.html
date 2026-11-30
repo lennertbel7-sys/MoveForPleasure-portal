@@ -8,8 +8,8 @@
   <title>Admin | MoveForPleasure</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="app/style.css">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="app/style.css?v=38">
+  <link rel="stylesheet" href="admin.css?v=2">
 </head>
 <body class="admin">
   <header>
@@ -48,15 +48,15 @@
       <!-- Zondagmail: zelf een voorbeeld ontvangen (supabase/functions/weekmail) -->
       <div class="kaart weekmail-kaart">
         <div>
-          <strong>📬 Zondagmail</strong>
+          <strong><svg class="ik" aria-hidden="true"><use href="#i-mail"/></svg>Zondagmail</strong>
           <p class="weetje-uitleg">Elke zondag om 18u krijgen leden automatisch een overzicht van hun beweegweek (tenzij ze het uitzetten in hun profiel).</p>
         </div>
-        <button type="button" id="weekmail-voorbeeld" class="knop-rand">📧 Stuur mij een voorbeeld</button>
+        <button type="button" id="weekmail-voorbeeld" class="knop-rand">Stuur mij een voorbeeld</button>
         <p id="weekmail-melding" class="melding"></p>
       </div>
 
       <!-- Chats met gebruikers (admin-chat.js) -->
-      <h2 class="lijst-kop">💬 Chats <span id="chats-ongelezen" class="chats-ongelezen" hidden></span></h2>
+      <h2 class="lijst-kop"><svg class="ik" aria-hidden="true"><use href="#i-bericht"/></svg>Chats <span id="chats-ongelezen" class="chats-ongelezen" hidden></span></h2>
       <div class="chat-beheer kaart">
         <div id="gesprekken-lijst" class="gesprekken-lijst"></div>
         <div class="gesprek">
@@ -73,7 +73,7 @@
       <!-- Pro-interesse (admin-leden.js) -->
       <div class="kaart pro-overzicht" id="pro-overzicht">
         <div class="pro-overzicht-kop">
-          <h3>💎 Interesse in Pro</h3>
+          <h3><svg class="ik" aria-hidden="true"><use href="#i-diamant"/></svg>Interesse in Pro</h3>
           <span id="pro-aantal" class="leden-aantal">…</span>
         </div>
         <p id="pro-samenvatting" class="gedempt-klein"></p>
@@ -81,14 +81,14 @@
       </div>
 
       <details class="kaart fouten-kaart" id="fouten-kaart">
-        <summary><strong>⚠️ Fouten in de app</strong> <span id="fouten-aantal" class="leden-aantal">…</span>
+        <summary><strong><svg class="ik" aria-hidden="true"><use href="#i-info"/></svg>Fouten in de app</strong> <span id="fouten-aantal" class="leden-aantal">…</span>
           <span class="gedempt-klein">laatste 7 dagen</span></summary>
         <ul id="fouten-lijst" class="fouten-lijst"></ul>
       </details>
 
       <!-- Ledenlijst (admin-leden.js) -->
       <div class="leden-kop">
-        <h2 class="lijst-kop">👥 Leden <span id="leden-aantal" class="leden-aantal"></span></h2>
+        <h2 class="lijst-kop"><svg class="ik" aria-hidden="true"><use href="#i-personen"/></svg>Leden <span id="leden-aantal" class="leden-aantal"></span></h2>
         <input type="search" id="leden-zoek" placeholder="Zoek op naam of e-mail…" aria-label="Leden zoeken">
       </div>
       <div class="kaart leden-kaart">
@@ -104,20 +104,20 @@
         </div>
       </div>
 
-      <h2 class="lijst-kop">📣 Berichten voor iedereen</h2>
+      <h2 class="lijst-kop"><svg class="ik" aria-hidden="true"><use href="#i-bel"/></svg>Berichten voor iedereen</h2>
       <div class="admin-raster">
         <form id="bericht-formulier" class="kaart">
           <h2 id="formulier-titel">Nieuw bericht</h2>
 
           <label>Soort bericht</label>
           <div class="categorie-keuze" role="radiogroup">
-            <label><input type="radio" name="categorie" value="motivatie" checked><span>💪 Motivatie</span></label>
-            <label><input type="radio" name="categorie" value="weetje"><span>💡 Weetje</span></label>
-            <label><input type="radio" name="categorie" value="tip"><span>🎯 Tip</span></label>
-            <label><input type="radio" name="categorie" value="nieuws"><span>📣 Nieuws</span></label>
+            <label><input type="radio" name="categorie" value="motivatie" checked><span>Motivatie</span></label>
+            <label><input type="radio" name="categorie" value="weetje"><span>Weetje</span></label>
+            <label><input type="radio" name="categorie" value="tip"><span>Tip</span></label>
+            <label><input type="radio" name="categorie" value="nieuws"><span>Nieuws</span></label>
           </div>
           <!-- Vult een willekeurig weetje in (uit weetjes.js); klik nog eens voor een ander -->
-          <button type="button" id="weetje-knop" class="knop-rand weetje-knop">🎲 Willekeurig weetje invullen</button>
+          <button type="button" id="weetje-knop" class="knop-rand weetje-knop">Willekeurig weetje invullen</button>
           <p class="weetje-uitleg">Elke maandag verschijnt er ook automatisch een "Weetje van de week" in de app.</p>
 
           <label for="b-titel">Titel <span class="teller" id="titel-teller">0/120</span></label>
@@ -126,7 +126,7 @@
           <label for="b-tekst">Tekst <span class="teller" id="tekst-teller">0/2000</span></label>
           <textarea id="b-tekst" rows="7" maxlength="2000" required placeholder="Schrijf je bericht. Enters blijven behouden."></textarea>
 
-          <label class="vinkje"><input type="checkbox" id="b-vastgepind"> 📌 Vastpinnen (blijft bovenaan staan)</label>
+          <label class="vinkje"><input type="checkbox" id="b-vastgepind"> Vastpinnen (blijft bovenaan staan)</label>
 
           <label for="b-moment">Publiceren</label>
           <div class="rij">
@@ -159,6 +159,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha256-iBavBNmRXbuhiC1vhPC0AtxAJoBjpj2cZtJPUvNxwmM=" crossorigin="anonymous"></script>
   <script src="config.js"></script>
   <script src="weetjes.js"></script>
+  <script src="app/iconen.js?v=38"></script>
   <script src="admin.js"></script>
   <script src="admin-chat.js"></script>
   <script src="admin-leden.js"></script>

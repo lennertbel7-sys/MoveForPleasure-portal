@@ -63,7 +63,7 @@ const weetjes = [
   { titel: "De eerste stap is de moeilijkste", tekst: "Het lastigste moment is vaak het moment voor je begint. Spreek met jezelf af dat je maar vijf minuten doet: meestal ga je daarna vanzelf door." },
   { titel: "Wandelen na het eten", tekst: "Een rustig wandelingetje na de maaltijd voelt voor veel mensen fijn en licht. Een mooie gewoonte om je dag mee af te sluiten." },
   { titel: "Je bent sterker dan je denkt", tekst: "Kijk eens terug in je agenda hier in de app: elk stipje is een moment waarop je voor jezelf koos. Dat is iets om trots op te zijn." },
-  { titel: "Een heel jaar weetjes!", tekst: "Dit was weetje nummer 52. Als je ze allemaal gelezen hebt, ben je al een jaar met bewegen bezig. Wat een prestatie, ga zo door! 🧡" }
+  { titel: "Een heel jaar weetjes!", tekst: "Dit was weetje nummer 52. Als je ze allemaal gelezen hebt, ben je al een jaar met bewegen bezig. Wat een prestatie, ga zo door!" }
 ];
 
 // Telt de weken sinds maandag 1 januari 2024. Zo krijgt elke week

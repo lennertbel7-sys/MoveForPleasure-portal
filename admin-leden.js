@@ -9,11 +9,11 @@
 let leden = [];
 
 const doelLabels = {
-  volhouden: "🌱 Gewoonte",
-  fit: "⚡ Fitter",
-  conditie: "❤️ Conditie",
-  sterker: "💪 Sterker",
-  afvallen: "⚖️ Gewicht",
+  volhouden: "Gewoonte",
+  fit: "Fitter",
+  conditie: "Conditie",
+  sterker: "Sterker",
+  afvallen: "Gewicht",
 };
 
 function korteDatum(iso) {
@@ -48,7 +48,7 @@ function tekenLeden() {
     const rij = document.createElement("tr");
     // Alles via textContent: namen en e-mails komen van gebruikers
     const cellen = [
-      (l.naam || "–") + (l.is_admin ? " 🛡️" : ""),
+      (l.naam || "–") + (l.is_admin ? " · admin" : ""),
       l.email + (l.bevestigd ? "" : " (niet bevestigd)"),
       doelLabels[l.doel] || "–",
       korteDatum(l.aangemeld),
@@ -100,7 +100,7 @@ async function laadFouten() {
   if (!groepen.size) {
     const li = document.createElement("li");
     li.className = "gedempt-klein";
-    li.textContent = "Geen fouten. 🎉";
+    li.textContent = "Geen fouten.";
     lijst.appendChild(li);
     return;
   }
@@ -117,8 +117,8 @@ async function laadFouten() {
 
 // ===== Interesse in Pro (tabel pro_interesse, nog zonder betalen) =====
 const proNamen = {
-  redder: "🛟 Weekritme-redder", plannen: "🗺️ Beweegplannen", groepjes: "👯 Groepjes",
-  herinneringen: "🔔 Slimme herinneringen", rapport: "📊 Maandrapport", coach: "🤖 Persoonlijke coach",
+  redder: "Weekritme-redder", plannen: "Beweegplannen", groepjes: "Groepjes",
+  herinneringen: "Slimme herinneringen", rapport: "Maandrapport", coach: "Persoonlijke coach",
 };
 async function laadProInteresse() {
   const { data, error } = await db.rpc("admin_pro_interesse");
