@@ -13,9 +13,9 @@ const pEl = (id) => document.getElementById(id);
 // Pro = 3 duidelijke beloftes (wat je eraan hebt), plus een paar bonussen.
 // De id's zijn dezelfde als in de tabel pro_interesse.
 const PRO_BELOFTES = [
-  { id: "plannen", icoon: "kaart", naam: "Een plan dat je ergens brengt",
-    uitleg: "Plannen van 4 tot 8 weken, bv. van 0 naar 5 km, sterker in 6 weken of elke dag wandelen.",
-    punten: ["Elke week precies weten wat je doet", "Past zich aan als je een dag mist", "Een feestje als je de finish haalt"] },
+  { id: "plannen", icoon: "kaart", naam: "Plannen die met je meegroeien",
+    uitleg: "Gratis volg je één plan. Met Pro gaat je plan verder, bv. van 5 naar 10 km.",
+    punten: ["Meerdere plannen tegelijk volgen", "Je plan past zich aan als je een week mist", "Extra plannen, zoals 10 km en sterker+"] },
   { id: "redder", icoon: "schild", naam: "Je weekritme is veilig",
     uitleg: "Drukke week, ziek of op vakantie? Je reeks blijft gewoon staan.",
     punten: ["Elke maand een weekritme-redder", "Plan een rustweek zonder je reeks te verliezen", "Nooit meer \"alles kwijt\" na één slechte week"] },

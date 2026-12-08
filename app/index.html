@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=38">
+  <link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
   <!-- ===== Welkomstscherm: eerst (gratis) account maken of inloggen (account.js) ===== -->
@@ -219,6 +219,12 @@
         <p id="weekdoel-uitleg" class="gedempt klein-uitleg"></p>
       </div>
 
+      <!-- ===== Mijn plan: een plan om je doel te halen (plannen.js) ===== -->
+      <div class="kaart plan-kaart">
+        <h3>Mijn plan</h3>
+        <div id="plan-kaart"></div>
+      </div>
+
       <!-- ===== Weekplanning ===== -->
       <div class="kaart-kop planning-kop">
         <h2>Mijn weekplanning</h2>
@@ -303,7 +309,7 @@
       <!-- Pro komt eraan (pro.js): interesse meten, nog niet betalen -->
       <div class="kaart pro-teaser">
         <div class="pro-teaser-kop"><span class="pro-diamant"><svg class="ik" aria-hidden="true"><use href="#i-diamant"/></svg></span><div><h3>MoveForPleasure Pro</h3><span class="pro-lint">Binnenkort</span></div></div>
-        <p class="gedempt">Hou het écht vol: een plan dat je ergens brengt, een vangnet voor drukke weken en samen bewegen in groepjes. Alles wat je nu gebruikt, blijft gratis.</p>
+        <p class="gedempt">Hou het écht vol: plannen die met je meegroeien, een vangnet voor drukke weken en samen bewegen in groepjes. Alles wat je nu gebruikt, blijft gratis.</p>
         <button type="button" class="knop-rand-app pro-open">Bekijk wat er komt</button>
       </div>
     </section>
@@ -569,7 +575,7 @@
       <button type="button" id="pro-sluit" class="pro-sluit" aria-label="Sluiten"><svg class="ik" aria-hidden="true"><use href="#i-kruis"/></svg></button>
       <div class="pro-diamant groot" aria-hidden="true"><svg class="ik" aria-hidden="true"><use href="#i-diamant"/></svg></div>
       <h1 id="pro-titel" class="ob-titel">MoveForPleasure Pro</h1>
-      <p class="welkom-sub"><strong>Hou het écht vol</strong>: met een plan dat je ergens brengt, een vangnet voor drukke weken en je vrienden naast je.</p>
+      <p class="welkom-sub"><strong>Hou het écht vol</strong>: met plannen die met je meegroeien, een vangnet voor drukke weken en je vrienden naast je.</p>
 
       <p class="ob-vraag">Wat krijg je met Pro? <span class="optioneel">(tik aan wat jij zou gebruiken)</span></p>
       <div id="pro-functies" class="pro-functies"></div>
@@ -633,29 +639,30 @@
     <button class="nav-knop" data-tab="vooruitgang"><svg class="ik" aria-hidden="true"><use href="#i-grafiek"/></svg><span>Vooruitgang</span></button>
   </nav>
 
-  <!-- ?v=38 achter onze eigen bestanden: verhoog dit getal bij elke update
+  <!-- ?v=39 achter onze eigen bestanden: verhoog dit getal bij elke update
        (samen met CACHE_NAAM in sw.js), zodat telefoons alles tegelijk vernieuwen. -->
-  <script src="../config.js?v=38"></script>
+  <script src="../config.js?v=39"></script>
   <!-- Foutmeldingen automatisch doorsturen (laadt als eerste) -->
-  <script src="fouten.js?v=38"></script>
-  <script src="iconen.js?v=38"></script>
+  <script src="fouten.js?v=39"></script>
+  <script src="iconen.js?v=39"></script>
   <!-- Supabase (inloggen + online opslag). Lukt dit niet (offline), dan werkt de app gewoon lokaal verder. -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha256-iBavBNmRXbuhiC1vhPC0AtxAJoBjpj2cZtJPUvNxwmM=" crossorigin="anonymous"></script>
-  <script src="data.js?v=38"></script>
-  <script src="../weetjes.js?v=38"></script>
-  <script src="motivatie.js?v=38"></script>
-  <script src="berichten.js?v=38"></script>
-  <script src="profiel.js?v=38"></script>
-  <script src="cardio.js?v=38"></script>
-  <script src="planning.js?v=38"></script>
-  <script src="agenda.js?v=38"></script>
-  <script src="beweging.js?v=38"></script>
-  <script src="app.js?v=38"></script>
-  <script src="account.js?v=38"></script>
-  <script src="chat.js?v=38"></script>
-  <script src="onboarding.js?v=38"></script>
-  <script src="herinneringen.js?v=38"></script>
-  <script src="maatjes.js?v=38"></script>
-  <script src="pro.js?v=38"></script>
+  <script src="data.js?v=39"></script>
+  <script src="../weetjes.js?v=39"></script>
+  <script src="motivatie.js?v=39"></script>
+  <script src="berichten.js?v=39"></script>
+  <script src="profiel.js?v=39"></script>
+  <script src="cardio.js?v=39"></script>
+  <script src="planning.js?v=39"></script>
+  <script src="plannen.js?v=39"></script>
+  <script src="agenda.js?v=39"></script>
+  <script src="beweging.js?v=39"></script>
+  <script src="app.js?v=39"></script>
+  <script src="account.js?v=39"></script>
+  <script src="chat.js?v=39"></script>
+  <script src="onboarding.js?v=39"></script>
+  <script src="herinneringen.js?v=39"></script>
+  <script src="maatjes.js?v=39"></script>
+  <script src="pro.js?v=39"></script>
 </body>
 </html>

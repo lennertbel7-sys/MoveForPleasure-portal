@@ -1126,3 +1126,69 @@ button, input, select, textarea { font-family: inherit; }
 .spreuk { border-left-color: var(--rand-sterk); }
 .spreuk .bericht-label { color: var(--tekst-gedempt); }
 .spreuk-tekst { font-style: normal; font-weight: 500; }
+
+/* ============================================================
+   Mijn plan (plannen.js)
+   ============================================================ */
+.plan-icoon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 11px; display: grid; place-items: center; background: var(--accent-zacht); color: var(--accent); }
+.plan-icoon .ik { width: 21px; height: 21px; margin: 0; }
+.plan-kop { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.plan-kop strong { display: block; font-size: 1.05rem; }
+.plan-kop small { color: var(--tekst-gedempt); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+/* Voortgang: één blokje per week */
+.plan-weken { display: flex; gap: 4px; margin: 0 0 14px; }
+.plan-week { flex: 1; height: 8px; border-radius: 4px; background: var(--rand); }
+.plan-week.gehaald { background: var(--accent); }
+.plan-week.nu { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.plan-week.gemist { background: var(--rand-sterk); }
+
+.plan-deze-week { background: var(--vlak-2); border: 1px solid var(--rand); border-radius: 12px; padding: 14px; }
+.plan-label { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tekst-gedempt); margin-bottom: 4px; }
+.plan-wat { font-weight: 650; font-size: 1rem; line-height: 1.4; color: var(--tekst); }
+.plan-bollen { display: flex; gap: 8px; margin: 12px 0 8px; }
+.plan-bollen i { width: 28px; height: 28px; border-radius: 50%; border: 1.5px dashed var(--rand-sterk); display: grid; place-items: center; }
+.plan-bollen i.gedaan { border: 0; background: var(--accent); color: #0f0e12; }
+.plan-bollen i .ik { width: 15px; height: 15px; margin: 0; stroke-width: 3; }
+.plan-stand { font-size: 0.92rem; color: var(--tekst-zacht); }
+.plan-stand.klaar { color: var(--goed); font-weight: 600; }
+.plan-peptalk { font-size: 0.9rem; color: var(--tekst-zacht); line-height: 1.5; margin-top: 10px; padding-left: 12px; border-left: 2px solid var(--accent); }
+
+.plan-herhaal { background: var(--accent-zacht); border: 1px solid rgba(255, 107, 44, 0.3); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+.plan-herhaal p { font-size: 0.9rem; color: var(--tekst-zacht); margin-bottom: 8px; }
+
+.plan-acties { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.plan-acties .link-knop { margin-top: 0; }
+.plan-stop { color: var(--tekst-gedempt) !important; font-weight: 500 !important; }
+
+/* Keuzelijst */
+.plan-lijst { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.plan-optie { border: 1px solid var(--rand); border-radius: 12px; background: var(--vlak-2); overflow: hidden; }
+.plan-optie.open { border-color: rgba(255, 107, 44, 0.5); }
+.plan-optie-kop { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px; background: none; border: 0; color: var(--tekst); text-align: left; cursor: pointer; font: inherit; }
+.plan-optie-tekst { flex: 1; min-width: 0; }
+.plan-optie-tekst strong { display: block; font-size: 0.98rem; }
+.plan-optie-tekst small { color: var(--tekst-gedempt); font-size: 0.82rem; }
+.plan-pijl { color: var(--tekst-gedempt); transition: transform 0.2s; margin: 0 !important; }
+.plan-optie.open .plan-pijl { transform: rotate(90deg); }
+.plan-detail { padding: 0 14px 14px; }
+.plan-detail > p { font-size: 0.92rem; color: var(--tekst-zacht); margin-bottom: 8px; }
+.plan-finish { display: flex; align-items: flex-start; gap: 0; color: var(--tekst) !important; font-weight: 600; }
+.plan-finish .ik { color: var(--accent); margin-top: 2px; }
+.plan-weekoverzicht { list-style: none; margin: 10px 0 14px; border-top: 1px solid var(--rand); }
+.plan-weekoverzicht li { display: grid; grid-template-columns: 62px 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--rand); font-size: 0.86rem; color: var(--tekst-zacht); line-height: 1.4; }
+.plan-weekoverzicht li span { font-variant-numeric: tabular-nums; }
+.plan-start { width: 100%; min-height: 46px; border: 0; border-radius: 12px; background: var(--accent); color: #0f0e12; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 12px; }
+.plan-later { display: block; margin: 10px auto 0; }
+.plan-pro { margin-top: 12px; }
+.plan-pro .link-knop { margin: 0; font-size: inherit; }
+
+/* Op het Vandaag-scherm */
+.plan-vandaag { display: block; width: 100%; text-align: left; background: var(--vlak-2); border: 1px solid var(--rand); border-radius: 12px; padding: 12px 14px 10px; margin-bottom: 14px; color: var(--tekst); font: inherit; cursor: pointer; }
+.plan-vandaag-kop { display: flex; align-items: center; font-weight: 600; font-size: 0.92rem; margin-bottom: 10px; }
+.plan-vandaag-kop .ik { color: var(--accent); }
+.plan-vandaag .plan-weken { margin-bottom: 8px; }
+.plan-vandaag-zin { display: block; font-size: 0.88rem; color: var(--tekst-zacht); }
+.plan-weekoverzicht li span:first-child { color: var(--tekst-gedempt); }
+.plan-weekoverzicht .plan-week-wat { color: var(--tekst-zacht); }
+.plan-weekoverzicht small { color: var(--tekst-gedempt); }

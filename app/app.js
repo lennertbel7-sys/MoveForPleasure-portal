@@ -111,7 +111,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") sluitVieri
 
 function strooiConfetti(plek) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const kleuren = ["#ff7a3d", "#ff4f8b", "#ffd23f", "#ff7a3d", "#f9f871"];
+  const kleuren = ["#ff6b2c", "#f2f0f4", "#ff6b2c", "#8f8a96", "#ffa070"];
   for (let i = 0; i < 60; i++) {
     const stukje = document.createElement("span");
     stukje.className = "confetti";
@@ -135,11 +135,15 @@ function vierResultaat(voor, isRecord, oefening) {
     : "";
 
   const level = huidigLevel();
+  // Week van je plan gehaald of plan voltooid? (plannen.js)
+  const plan = typeof planViering === "function" ? planViering() : null;
 
   // Terug na een pauze: dat is het belangrijkste moment om te vieren
   if (voor.pauze !== null && voor.pauze >= PAUZE_DAGEN && voor.vandaagActief === false && gekozenDatum === vandaagTekst()) {
     toonViering("zon", "Welkom terug!",
       `Na ${voor.pauze} dagen pauze weer in beweging. Opnieuw beginnen is misschien wel de knapste stap van allemaal.` + badgeTekst);
+  } else if (plan) {
+    toonViering(plan.icoon, plan.titel, plan.tekst + badgeTekst);
   } else if (isRecord) {
     toonViering("medaille", "Nieuw persoonlijk record!", `Zwaarder dan ooit bij ${oefening}. Voel je hoe sterk je wordt?` + badgeTekst);
   } else if (level.nummer > voor.level) {

@@ -300,6 +300,9 @@ function vernieuwPlanningVandaag() {
     knop.onclick = () => toonTab("schema");
     doelVak.appendChild(knop);
   }
+  // Volg je een plan? Dan zie je hier waar je staat (plannen.js)
+  const planBlok = typeof maakPlanVandaag === "function" ? maakPlanVandaag() : null;
+  if (planBlok) doelVak.appendChild(planBlok);
 
   // Wat staat er vandaag gepland?
   const vak = plEl("vandaag-schema");
@@ -354,5 +357,6 @@ function logGeplandItem(item) {
 // Het hele Planning-scherm (wordt via vernieuwAlles aangeroepen)
 function vernieuwPlanning() {
   tekenDoel();
+  if (typeof tekenPlanKaart === "function") tekenPlanKaart(); // plannen.js
   tekenPlanning();
 }
