@@ -1208,3 +1208,10 @@ button, input, select, textarea { font-family: inherit; }
 .plan-of { text-align: center; color: var(--tekst-gedempt); font-size: 0.82rem; margin: 16px 0 0; text-transform: uppercase; letter-spacing: 0.08em; }
 .plan-persoonlijk { font-size: 0.95rem; line-height: 1.55; color: var(--tekst); background: var(--accent-zacht); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; }
 .plan-weekoverzicht .plan-week-wat small { display: block; margin-top: 1px; font-size: 0.78rem; }
+
+/* Plan bijsturen */
+.plan-bijsturen { margin-top: 14px; }
+.plan-bijsturen textarea { width: 100%; resize: vertical; min-height: 64px; }
+.plan-bijsturen .knop-klein-app .ik { margin-right: 6px; }
+.plan-teller { color: var(--tekst-gedempt); font-weight: 500; margin-left: 6px; font-size: 0.85em; }
+.plan-bijsturen-knoppen { display: flex; flex-direction: column; align-items: center; gap: 4px; }

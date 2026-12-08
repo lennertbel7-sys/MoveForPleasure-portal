@@ -86,6 +86,9 @@ function actiefPlan() {
 let aiPlan = null;        // het plan op maat van dit lid (of null)
 let aiBezig = false;      // wordt er net een gemaakt?
 let aiFout = "";
+const MAX_BIJSTUREN = 3;  // gratis versie
+let aiResterend = MAX_BIJSTUREN; // hoe vaak je je plan nog kan laten bijsturen
+let bijsturenOpen = false, bijsturenBezig = false, bijsturenFout = "";
 
 function maakAiPlan(eigen) {
   if (!eigen || !Array.isArray(eigen.weken) || !eigen.weken.length) return null;
@@ -95,8 +98,9 @@ function maakAiPlan(eigen) {
 async function laadAiPlan() {
   aiPlan = null;
   if (typeof db === "undefined" || !db || !gebruiker) return;
-  const { data } = await db.from("ai_plannen").select("plan, status").maybeSingle();
+  const { data } = await db.from("ai_plannen").select("plan, status, bijsturingen").maybeSingle();
   aiPlan = data && data.status === "klaar" ? maakAiPlan(data.plan) : null;
+  aiResterend = MAX_BIJSTUREN - (data?.bijsturingen || 0);
   if (!actiefPlan()) tekenPlanKaart();
 }
 
@@ -113,6 +117,7 @@ async function vraagAiPlan(doel) {
     const antwoord = await r.json().catch(() => ({}));
     if (!r.ok || !antwoord.plan) throw new Error(antwoord.fout || "Je plan maken lukte nu niet. Probeer het straks opnieuw.");
     aiPlan = maakAiPlan(antwoord.plan);
+    if (typeof antwoord.resterend === "number") aiResterend = antwoord.resterend;
     gekozenPlanId = "ai";
   } catch (e) {
     aiFout = navigator.onLine ? e.message : "Geen internet. Probeer het opnieuw als je online bent.";
@@ -264,6 +269,9 @@ function tekenPlanKaart() {
     }
     vak.appendChild(maakDezeWeek(plan, stand, n));
   }
+
+  // Plan op maat: laten bijsturen door Claude
+  if (plan.opMaat) vak.appendChild(maakBijsturenBlok());
 
   // Onderaan: in je planning zetten + stoppen
   const acties = document.createElement("div");
@@ -426,6 +434,7 @@ function tekenPlanKeuze(vak) {
       start.textContent = "Start deze week";
       start.onclick = () => startPlan(plan.id, false);
       detail.append(voor, finish, weken, start);
+      if (plan.opMaat) detail.appendChild(maakBijsturenBlok());
       // Al donderdag of later? Dan is volgende maandag starten misschien fijner.
       if (vandaagDagNr >= 3) {
         const later = document.createElement("button");
@@ -451,6 +460,103 @@ function tekenPlanKeuze(vak) {
   meer.onclick = () => typeof openPro === "function" && openPro();
   pro.appendChild(meer);
   vak.appendChild(pro);
+}
+
+// ----- Bijsturen: Claude past je plan aan (gratis max 3 keer) -----
+async function stuurPlanBij(wens) {
+  bijsturenBezig = true; bijsturenFout = "";
+  tekenPlanKaart();
+  try {
+    const { data: sessie } = await db.auth.getSession();
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/ai-plan`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: `Bearer ${sessie.session.access_token}` },
+      body: JSON.stringify({ bijsturen: wens }),
+    });
+    const antwoord = await r.json().catch(() => ({}));
+    if (typeof antwoord.resterend === "number") aiResterend = antwoord.resterend;
+    if (!r.ok || !antwoord.plan) throw new Error(antwoord.fout || "Je plan aanpassen lukte nu niet. Probeer het straks opnieuw.");
+    aiPlan = maakAiPlan(antwoord.plan);
+    // Volg je dit plan al? Dan meteen de nieuwe versie gebruiken (je start en je vieringen blijven)
+    const p = profiel.plan;
+    if (p && p.id === "ai") {
+      const { naam, sport, voor, persoonlijk, finish, weken } = antwoord.plan;
+      bewaarProfiel({ ...profiel, plan: { ...p, eigen: { naam, sport, voor, persoonlijk, finish, weken } } });
+    }
+    bijsturenOpen = false;
+    sessionStorage.removeItem("mfp-ai-wens");
+    vernieuwAlles();
+    toonToast(aiResterend > 0
+      ? `Je plan is aangepast. Je kan nog ${aiResterend} keer bijsturen.`
+      : "Je plan is aangepast. Dit was je laatste gratis bijsturing.");
+  } catch (e) {
+    bijsturenFout = navigator.onLine ? e.message : "Geen internet. Probeer het opnieuw als je online bent.";
+  } finally {
+    bijsturenBezig = false;
+    tekenPlanKaart();
+  }
+}
+
+function maakBijsturenBlok() {
+  const blok = document.createElement("div");
+  blok.className = "plan-bijsturen";
+  if (bijsturenBezig) {
+    blok.innerHTML = `<p class="plan-ai-bezig"><span class="spinner-klein" aria-hidden="true"></span>Je plan wordt aangepast…</p>`;
+    return blok;
+  }
+  if (aiResterend <= 0) {
+    const p = document.createElement("p");
+    p.className = "gedempt klein-uitleg";
+    p.textContent = "Je hebt je plan 3 keer laten bijsturen. Met Pro kan je straks vaker bijsturen.";
+    blok.appendChild(p);
+    return blok;
+  }
+  if (!bijsturenOpen) {
+    const knop = document.createElement("button");
+    knop.type = "button";
+    knop.className = "knop-klein-app";
+    knop.innerHTML = ikoon("sparkle") + `Plan bijsturen <span class="plan-teller">nog ${aiResterend} van ${MAX_BIJSTUREN}</span>`;
+    knop.onclick = () => { bijsturenOpen = true; bijsturenFout = ""; tekenPlanKaart(); setTimeout(() => plnEl("ai-wens")?.focus(), 0); };
+    blok.appendChild(knop);
+    return blok;
+  }
+  const label = document.createElement("label");
+  label.className = "veld-label";
+  label.htmlFor = "ai-wens";
+  label.textContent = "Wat moet er anders aan je plan?";
+  const veld = document.createElement("textarea");
+  veld.id = "ai-wens";
+  veld.rows = 2;
+  veld.maxLength = 400;
+  veld.placeholder = "bv. liever wandelen dan fietsen, of week 3 is te zwaar, of ik kan maar 2 keer per week";
+  veld.value = sessionStorage.getItem("mfp-ai-wens") || "";
+  veld.addEventListener("input", () => sessionStorage.setItem("mfp-ai-wens", veld.value));
+  const uitleg = document.createElement("p");
+  uitleg.className = "gedempt klein-uitleg";
+  uitleg.textContent = `Je kan je plan nog ${aiResterend} keer laten bijsturen. Je vooruitgang en vieringen blijven gewoon staan.`;
+  const fout = document.createElement("p");
+  fout.className = "plan-ai-fout";
+  fout.textContent = bijsturenFout;
+  fout.hidden = !bijsturenFout;
+  const rij = document.createElement("div");
+  rij.className = "plan-bijsturen-knoppen";
+  const ok = document.createElement("button");
+  ok.type = "button";
+  ok.className = "plan-start";
+  ok.textContent = "Pas mijn plan aan";
+  ok.onclick = () => {
+    const wens = veld.value.trim();
+    if (wens.length < 5) { bijsturenFout = "Schrijf kort wat er anders moet."; tekenPlanKaart(); return; }
+    stuurPlanBij(wens);
+  };
+  const annuleer = document.createElement("button");
+  annuleer.type = "button";
+  annuleer.className = "link-knop";
+  annuleer.textContent = "Annuleren";
+  annuleer.onclick = () => { bijsturenOpen = false; bijsturenFout = ""; tekenPlanKaart(); };
+  rij.append(ok, annuleer);
+  blok.append(label, veld, uitleg, fout, rij);
+  return blok;
 }
 
 // "Maak een plan op maat": je doel in eigen woorden → Claude maakt je plan
