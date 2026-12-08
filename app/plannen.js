@@ -76,8 +76,50 @@ let gekozenPlanId = null; // welk plan staat open in de keuzelijst
 function actiefPlan() {
   const p = profiel.plan;
   if (!p || !p.id) return null;
-  const plan = PLANNEN.find(x => x.id === p.id);
+  const plan = p.id === "ai" ? maakAiPlan(p.eigen) : PLANNEN.find(x => x.id === p.id);
   return plan ? { plan, stand: p } : null;
+}
+
+// ----- Plan op maat (AI, Edge Function "ai-plan") -----
+// Elk lid kan één gratis plan op maat laten maken. Dat bewaren we in
+// de tabel ai_plannen; als je het start, komt een kopie in profiel.plan.eigen.
+let aiPlan = null;        // het plan op maat van dit lid (of null)
+let aiBezig = false;      // wordt er net een gemaakt?
+let aiFout = "";
+
+function maakAiPlan(eigen) {
+  if (!eigen || !Array.isArray(eigen.weken) || !eigen.weken.length) return null;
+  return { ...eigen, id: "ai", icoon: sportIkoonNaam(eigen.sport), sport: eigen.sport === "Anders" ? "" : eigen.sport, opMaat: true };
+}
+
+async function laadAiPlan() {
+  aiPlan = null;
+  if (typeof db === "undefined" || !db || !gebruiker) return;
+  const { data } = await db.from("ai_plannen").select("plan, status").maybeSingle();
+  aiPlan = data && data.status === "klaar" ? maakAiPlan(data.plan) : null;
+  if (!actiefPlan()) tekenPlanKaart();
+}
+
+async function vraagAiPlan(doel) {
+  aiBezig = true; aiFout = "";
+  tekenPlanKaart();
+  try {
+    const { data: sessie } = await db.auth.getSession();
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/ai-plan`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: `Bearer ${sessie.session.access_token}` },
+      body: JSON.stringify({ doel, dagen: weekdoel, niveau: profiel.niveau || "" }),
+    });
+    const antwoord = await r.json().catch(() => ({}));
+    if (!r.ok || !antwoord.plan) throw new Error(antwoord.fout || "Je plan maken lukte nu niet. Probeer het straks opnieuw.");
+    aiPlan = maakAiPlan(antwoord.plan);
+    gekozenPlanId = "ai";
+  } catch (e) {
+    aiFout = navigator.onLine ? e.message : "Geen internet. Probeer het opnieuw als je online bent.";
+  } finally {
+    aiBezig = false;
+    tekenPlanKaart();
+  }
 }
 
 function plusDagen(datumTekst, dagen) {
@@ -108,9 +150,13 @@ function weekGehaald(plan, stand, n) {
 
 // ----- Acties -----
 function startPlan(id, volgendeWeek) {
-  const plan = PLANNEN.find(x => x.id === id);
+  const plan = id === "ai" ? aiPlan : PLANNEN.find(x => x.id === id);
+  if (!plan) return;
   const maandag = maandagVan(vandaagTekst());
-  bewaarProfiel({ ...profiel, plan: { id, start: volgendeWeek ? plusDagen(maandag, 7) : maandag, gevierd: [], klaar: false } });
+  const eigen = id === "ai"
+    ? { naam: plan.naam, sport: plan.sport || "Anders", voor: plan.voor, persoonlijk: plan.persoonlijk, finish: plan.finish, weken: plan.weken }
+    : undefined;
+  bewaarProfiel({ ...profiel, plan: { id, start: volgendeWeek ? plusDagen(maandag, 7) : maandag, gevierd: [], klaar: false, ...(eigen ? { eigen } : {}) } });
   // Je weekritme minstens zo hoog als week 1 van je plan, en je week alvast invullen
   const nodig = plan.weken[0].sessies;
   if (weekdoel < nodig) bewaarWeekdoel(nodig);
@@ -185,6 +231,14 @@ function tekenPlanKaart() {
 
   // Voortgang: één blokje per week
   vak.appendChild(maakWekenBalk(plan, stand, n));
+
+  // Plan op maat: de persoonlijke boodschap blijft de eerste week staan
+  if (plan.persoonlijk && n <= 1) {
+    const brief = document.createElement("p");
+    brief.className = "plan-persoonlijk";
+    brief.textContent = plan.persoonlijk;
+    vak.appendChild(brief);
+  }
 
   if (n > totaal) return tekenPlanAfgelopen(vak, plan, stand);
 
@@ -316,9 +370,12 @@ function tekenPlanKeuze(vak) {
   intro.textContent = "Kies een plan en weet elke week precies wat je doet. Klein beginnen, stap voor stap naar je doel.";
   vak.appendChild(intro);
 
+  vak.appendChild(maakAiBlok());
+
   const lijst = document.createElement("div");
   lijst.className = "plan-lijst";
-  aanbevolenPlannen().forEach(plan => {
+  const alle = aiPlan ? [aiPlan, ...aanbevolenPlannen()] : aanbevolenPlannen();
+  alle.forEach(plan => {
     const open = gekozenPlanId === plan.id;
     const kaart = document.createElement("div");
     kaart.className = "plan-optie" + (open ? " open" : "");
@@ -329,7 +386,7 @@ function tekenPlanKeuze(vak) {
     const perWeek = [...new Set(plan.weken.map(w => w.sessies))];
     knop.innerHTML = `<span class="plan-icoon">${ikoon(plan.icoon)}</span><span class="plan-optie-tekst"><strong></strong><small></small></span>${ikoon("chevron", "plan-pijl")}`;
     knop.querySelector("strong").textContent = plan.naam;
-    knop.querySelector("small").textContent =
+    knop.querySelector("small").textContent = (plan.opMaat ? "Jouw plan op maat · " : "") +
       `${plan.weken.length} weken · ${perWeek.length > 1 ? `${perWeek[0]} tot ${perWeek[perWeek.length - 1]}` : perWeek[0]}× per week`;
     knop.onclick = () => { gekozenPlanId = open ? null : plan.id; tekenPlanKaart(); };
     kaart.appendChild(knop);
@@ -339,6 +396,12 @@ function tekenPlanKeuze(vak) {
       detail.className = "plan-detail";
       const voor = document.createElement("p");
       voor.textContent = plan.voor;
+      if (plan.persoonlijk) {
+        const brief = document.createElement("p");
+        brief.className = "plan-persoonlijk";
+        brief.textContent = plan.persoonlijk;
+        detail.appendChild(brief);
+      }
       const finish = document.createElement("p");
       finish.className = "plan-finish";
       finish.innerHTML = ikoon("doel");
@@ -351,7 +414,7 @@ function tekenPlanKeuze(vak) {
         li.lastChild.textContent = w.wat;
         if (perWeek.length > 1) {
           const keer = document.createElement("small");
-          keer.textContent = ` · ${w.sessies}× per week`;
+          keer.textContent = `${w.sessies}× per week`;
           li.lastChild.appendChild(keer);
         }
         weken.appendChild(li);
@@ -388,6 +451,63 @@ function tekenPlanKeuze(vak) {
   meer.onclick = () => typeof openPro === "function" && openPro();
   pro.appendChild(meer);
   vak.appendChild(pro);
+}
+
+// "Maak een plan op maat": je doel in eigen woorden → Claude maakt je plan
+function maakAiBlok() {
+  const blok = document.createElement("div");
+  blok.className = "plan-ai";
+  if (aiPlan) return blok; // al gemaakt: staat bovenaan in de lijst
+  if (typeof gebruiker === "undefined" || !gebruiker) return blok;
+
+  const kop = document.createElement("div");
+  kop.className = "plan-ai-kop";
+  kop.innerHTML = `<span class="plan-icoon">${ikoon("sparkle")}</span><div><strong>Een plan op maat</strong><small>Gratis, één keer</small></div>`;
+  blok.appendChild(kop);
+
+  if (aiBezig) {
+    const bezig = document.createElement("p");
+    bezig.className = "plan-ai-bezig";
+    bezig.innerHTML = `<span class="spinner-klein" aria-hidden="true"></span>`;
+    bezig.append("Je plan wordt gemaakt. Dat duurt ongeveer een halve minuut…");
+    blok.appendChild(bezig);
+    return blok;
+  }
+
+  const label = document.createElement("label");
+  label.className = "veld-label";
+  label.htmlFor = "ai-doel";
+  label.textContent = "Wat wil je bereiken, en waarom is dat belangrijk voor jou?";
+  const veld = document.createElement("textarea");
+  veld.id = "ai-doel";
+  veld.rows = 3;
+  veld.maxLength = 600;
+  veld.placeholder = "bv. Ik wil deze zomer met mijn kinderen gaan fietsen zonder uitgeput te zijn. Ik zit veel achter mijn bureau en mis energie.";
+  veld.value = sessionStorage.getItem("mfp-ai-doel") || profiel.doelTekst || "";
+  veld.addEventListener("input", () => sessionStorage.setItem("mfp-ai-doel", veld.value));
+  const uitleg = document.createElement("p");
+  uitleg.className = "gedempt klein-uitleg";
+  uitleg.textContent = `We houden rekening met je weekritme (${weekdoel} ${weekdoel === 1 ? "dag" : "dagen"}) en je niveau. Je tekst wordt door Anthropic (Claude) verwerkt om je plan te maken. Schrijf er geen medische gegevens in.`;
+  const fout = document.createElement("p");
+  fout.className = "plan-ai-fout";
+  fout.textContent = aiFout;
+  fout.hidden = !aiFout;
+  const knop = document.createElement("button");
+  knop.type = "button";
+  knop.className = "plan-start";
+  knop.innerHTML = ikoon("sparkle") + "Maak mijn plan";
+  knop.onclick = () => {
+    const doel = veld.value.trim();
+    if (doel.length < 10) { aiFout = "Vertel iets meer over je doel, in een zin of twee."; tekenPlanKaart(); return; }
+    vraagAiPlan(doel);
+  };
+  blok.append(label, veld, uitleg, fout, knop);
+
+  const of = document.createElement("p");
+  of.className = "plan-of";
+  of.textContent = "of kies een kant-en-klaar plan";
+  blok.appendChild(of);
+  return blok;
 }
 
 // Het plan dat bij je doel past, komt bovenaan

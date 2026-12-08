@@ -1192,3 +1192,19 @@ button, input, select, textarea { font-family: inherit; }
 .plan-weekoverzicht li span:first-child { color: var(--tekst-gedempt); }
 .plan-weekoverzicht .plan-week-wat { color: var(--tekst-zacht); }
 .plan-weekoverzicht small { color: var(--tekst-gedempt); }
+
+/* Plan op maat (AI) */
+.plan-ai { margin-top: 12px; }
+.plan-ai:empty { display: none; }
+.plan-ai-kop { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.plan-ai-kop strong { display: block; }
+.plan-ai-kop small { color: var(--tekst-gedempt); font-size: 0.82rem; }
+.plan-ai textarea { width: 100%; resize: vertical; min-height: 84px; }
+.plan-ai .plan-start .ik { margin-right: 8px; }
+.plan-ai-fout { color: var(--fout); font-size: 0.88rem; margin-top: 8px; }
+.plan-ai-bezig { display: flex; align-items: center; gap: 10px; color: var(--tekst-zacht); font-size: 0.92rem; padding: 10px 0; }
+.spinner-klein { width: 18px; height: 18px; flex-shrink: 0; border: 2px solid var(--rand-sterk); border-top-color: var(--accent); border-radius: 50%; animation: draai-klein 0.8s linear infinite; }
+@keyframes draai-klein { to { transform: rotate(360deg); } }
+.plan-of { text-align: center; color: var(--tekst-gedempt); font-size: 0.82rem; margin: 16px 0 0; text-transform: uppercase; letter-spacing: 0.08em; }
+.plan-persoonlijk { font-size: 0.95rem; line-height: 1.55; color: var(--tekst); background: var(--accent-zacht); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; }
+.plan-weekoverzicht .plan-week-wat small { display: block; margin-top: 1px; font-size: 0.78rem; }
