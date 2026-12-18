@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1a1022">
+  <meta name="theme-color" content="#FFF4E8">
   <title>MoveForPleasure: kom uit je stoel en beweeg samen, gewoon voor de fun</title>
   <meta name="description" content="Kom uit je stoel! Elke zaterdag 45 minuten samen bewegen, gewoon voor de fun. 8 weken gratis proberen vanaf 16 januari 2027.">
 
@@ -15,30 +15,10 @@
 
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="landing.css?v=5">
-  <style>
-    .formulier input[type="text"], .formulier input[type="tel"] {
-      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--rand-sterk);
-      background: rgba(255, 255, 255, 0.04); color: var(--tekst); font: inherit; outline: none;
-    }
-    .formulier input[type="text"]:focus, .formulier input[type="tel"]:focus { border-color: var(--groen); box-shadow: 0 0 0 3px rgba(255, 122, 61, 0.18); }
-    .feiten { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
-    .feit { padding: 20px; background: var(--kaart); border: 1px solid var(--rand); border-radius: var(--radius); }
-    .feit strong { display: block; font-size: 1.15rem; margin-bottom: 4px; }
-    .feit span { color: var(--tekst-zacht); font-size: 0.92rem; }
-    .weken { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .week { padding: 18px; background: var(--kaart); border: 1px solid var(--rand); border-radius: var(--radius); }
-    .week small { color: var(--groen); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.75rem; }
-    .week p { color: var(--tekst-zacht); font-size: 0.95rem; margin-top: 4px; }
-    .keuze { display: flex; gap: 18px; flex-wrap: wrap; color: var(--tekst-zacht); }
-    .keuze label { display: flex !important; gap: 8px; align-items: center; font-weight: 400 !important; cursor: pointer; }
-    .keuze input { accent-color: var(--groen); width: 18px; height: 18px; }
-    .faq-item { background: var(--kaart); border: 1px solid var(--rand); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 10px; }
-    .faq-item summary { cursor: pointer; font-weight: 600; }
-    .faq-item p { color: var(--tekst-zacht); margin-top: 8px; }
-    @media (max-width: 860px) { .feiten, .weken { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .feiten, .weken { grid-template-columns: 1fr; } }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="zon.css?v=1">
 </head>
 <body>
   <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -65,10 +45,12 @@
 
   <main id="inhoud">
     <section class="hero" id="top">
-      <div class="gloed" aria-hidden="true"></div>
+      <div class="vorm vorm-zon" aria-hidden="true"></div>
+      <div class="vorm vorm-bol" aria-hidden="true"></div>
+      <div class="vorm vorm-stip" aria-hidden="true"></div>
       <div class="container">
         <span class="pil">Beweeg niet omdat het moet. Maar omdat het goed voelt.</span>
-        <h1>Kom uit je stoel.<br><span class="verloop">Elke zaterdag, samen, gewoon voor de fun.</span></h1>
+        <h1>Kom uit je <span class="oranje">stoel!</span><span class="verloop">Elke zaterdag samen bewegen, gewoon voor de fun.</span></h1>
         <p class="lead">
           45 minuten bewegen met een toffe groep, zonder niveau en zonder prestatiedruk.
           Je komt zoals je bent en je gaat beter naar huis. Probeer het 8 weken gratis.
@@ -236,7 +218,7 @@
           </form>
 
           <div class="gelukt" id="gelukt" hidden tabindex="-1">
-            <div class="gelukt-icoon">🧡</div>
+            <div class="gelukt-icoon">🎉</div>
             <h3>Top, je plek is gereserveerd!</h3>
             <p>We mailen je de plek en een seintje voor de eerste sessie. Tot zaterdag!</p>
           </div>
