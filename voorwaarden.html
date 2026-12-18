@@ -3,21 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1a1022">
+  <meta name="theme-color" content="#FFF4E8">
   <title>Gebruiksvoorwaarden | MoveForPleasure</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="landing.css?v=5">
+  <link rel="icon" href="logo/mfp-icoon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo/mfp-icoon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="zon.css?v=1">
   <style>
-    .juridisch { padding-top: 64px; padding-bottom: 96px; }
-    .juridisch h1 { font-size: clamp(2rem, 4vw, 2.6rem); margin-bottom: 8px; }
-    .juridisch h2 { font-size: 1.25rem; margin: 36px 0 10px; }
+    .container.smal { max-width: 760px; }
+    .juridisch { padding-top: 56px; padding-bottom: 96px; }
+    .juridisch h1 { font-size: clamp(2.2rem, 5vw, 3rem); margin-bottom: 8px; }
+    .juridisch h2 { font-size: 1.35rem; margin: 40px 0 10px; }
     .juridisch p, .juridisch li { color: var(--tekst-zacht); }
-    .juridisch ul { padding-left: 20px; margin: 8px 0; }
+    .juridisch strong { color: var(--inkt); }
+    .juridisch ul { padding-left: 22px; margin: 8px 0; }
     .juridisch li { margin-bottom: 6px; }
-    .bijgewerkt { color: var(--tekst-gedempt) !important; font-size: 0.9rem; }
-    .kader { border: 1px solid rgba(255, 107, 44, 0.45); background: rgba(255, 107, 44, 0.08); border-radius: 14px; padding: 16px 18px; margin: 18px 0; }
+    .juridisch li::marker { color: var(--oranje); }
+    .bijgewerkt { display: inline-block; background: var(--geel); border: 2px solid var(--inkt); border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; font-weight: 600; color: var(--inkt) !important; transform: rotate(-1.5deg); margin-bottom: 18px; }
+    .kader { border: 2px solid var(--inkt); background: var(--wit); border-radius: 16px; padding: 16px 18px; margin: 18px 0; box-shadow: 4px 4px 0 var(--inkt); }
     .kader p { margin: 0; }
   </style>
 </head>
@@ -25,7 +31,7 @@
   <header class="topbalk gescrold">
     <div class="container topbalk-inhoud">
       <a class="logo" href="./">
-        <img src="icon.svg" alt="" width="32" height="32">
+        <img src="logo/mfp-logo.svg" alt="" width="69" height="40">
         <span>MoveForPleasure</span>
       </a>
       <a class="btn btn-klein btn-rand" href="./">← Terug</a>
@@ -34,16 +40,18 @@
 
   <main class="container smal juridisch">
     <h1>Gebruiksvoorwaarden</h1>
-    <p class="bijgewerkt">Laatst bijgewerkt: 27 november 2026</p>
+    <p class="bijgewerkt">Laatst bijgewerkt: 18 december 2026</p>
 
     <p>
-      Fijn dat je MoveForPleasure gebruikt! Hieronder lees je de afspraken die gelden als je de app en de website
-      gebruikt. We hebben ze zo eenvoudig mogelijk geschreven. Door een account te maken, ga je ermee akkoord.
+      Fijn dat je meebeweegt met MoveForPleasure! Hieronder lees je de afspraken die gelden als je meedoet aan
+      onze groepssessies of de app en de website gebruikt. We hebben ze zo eenvoudig mogelijk geschreven.
+      Door je aan te melden voor een sessie of een account te maken, ga je ermee akkoord.
     </p>
 
     <h2>1. Wie zijn wij?</h2>
     <p>
-      MoveForPleasure is een app om met plezier te bewegen en het vol te houden, beschikbaar via moveforpleasure.be.
+      MoveForPleasure is een beweegcommunity: laagdrempelige groepssessies om samen en met plezier te bewegen,
+      en een gratis app om het ook tussendoor vol te houden. Alles vind je via moveforpleasure.be.
       MoveForPleasure is een project van Lennert Bel. Je bereikt ons via
       <a href="mailto:moveforpleasure@gmail.com">moveforpleasure@gmail.com</a> of via de chat in de app.
     </p>
@@ -61,7 +69,20 @@
       <li>Je beweegt op je eigen tempo en onder je eigen verantwoordelijkheid.</li>
     </ul>
 
-    <h2>3. Je account</h2>
+    <h2>3. Samen bewegen: de groepssessies</h2>
+    <ul>
+      <li>Iedereen is welkom, op elk niveau. Je doet mee op je eigen tempo en onder je eigen verantwoordelijkheid.
+        Pas een oefening aan of sla ze over als ze niet goed voelt.</li>
+      <li>Laat ons vooraf weten als er iets is waar we rekening mee moeten houden, zoals een blessure.</li>
+      <li>Respect voor elkaar staat voorop: geen commentaar op elkaars lichaam of niveau, wel aanmoediging.</li>
+      <li>Ben je jonger dan 18? Dan doe je mee met toestemming van een ouder.</li>
+      <li>Bij slecht weer of onvoorziene omstandigheden kan een sessie verplaatst of afgelast worden. We laten het je
+        zo snel mogelijk weten.</li>
+      <li>De proefsessies zijn gratis. Komt er later een bijdrage, dan lees je vooraf duidelijk wat die kost.</li>
+      <li>Foto's: je kiest zelf of je herkenbaar in beeld mag. Zie de <a href="privacy.html">privacyverklaring</a>.</li>
+    </ul>
+
+    <h2>4. Je account in de app</h2>
     <ul>
       <li>Je moet <strong>minstens 13 jaar</strong> zijn om een account te maken. Ben je jonger dan 16? Bespreek het dan eerst met je ouders.</li>
       <li>Eén account is voor één persoon. Gebruik een echt e-mailadres, zodat je je account kunt bevestigen en herstellen.</li>
@@ -69,35 +90,35 @@
       <li>Je kan je account altijd zelf verwijderen in de app (bij je profiel). Dan wissen we je gegevens, zoals beschreven in de <a href="privacy.html">privacyverklaring</a>.</li>
     </ul>
 
-    <h2>4. Gratis gebruik</h2>
+    <h2>5. Gratis gebruik van de app</h2>
     <p>
       Bewegen bijhouden, je weekritme, planning, herinneringen, badges, beweegmaatjes en je account met online
       opslag zijn gratis. Later komt er mogelijk een betaalde versie (MoveForPleasure Pro) met extra's. Wat gratis
       is, blijft gratis: je eigen gegevens en je historie zetten we nooit achter een betaalmuur.
     </p>
 
-    <h2>5. Samen bewegen en de chat: respect voor elkaar</h2>
+    <h2>6. Samen bewegen en de chat: respect voor elkaar</h2>
     <ul>
       <li>Beweegmaatjes worden kan alleen als jullie dat allebei willen. Je kan altijd stoppen.</li>
       <li>Wees vriendelijk in de chat en bij aanmoedigingen. Geen beledigingen, spam, reclame of ongepaste inhoud.</li>
       <li>Misbruik je de app (bv. spam, iemand lastigvallen, de beveiliging proberen te omzeilen), dan kunnen we je account tijdelijk of definitief blokkeren.</li>
     </ul>
 
-    <h2>6. MoveForPleasure Pro (later)</h2>
+    <h2>7. MoveForPleasure Pro (later)</h2>
     <p>
       Er is nog geen betaalde versie. Komt die er, dan lees je vooraf duidelijk wat ze kost, wat je ervoor krijgt
       en hoe je opzegt. Als consument heb je dan een herroepingsrecht van 14 dagen, volgens de Belgische wet.
       De precieze voorwaarden vullen we hier aan op het moment dat Pro beschikbaar wordt.
     </p>
 
-    <h2>7. Beschikbaarheid</h2>
+    <h2>8. Beschikbaarheid</h2>
     <p>
       We doen ons best om de app altijd goed te laten werken en je gegevens veilig te bewaren. Toch kan de app soms
       even niet beschikbaar zijn, bijvoorbeeld door onderhoud of een storing bij een dienstverlener. Download
       gerust af en toe een back-up van je gegevens (bij je profiel).
     </p>
 
-    <h2>8. Aansprakelijkheid</h2>
+    <h2>9. Aansprakelijkheid</h2>
     <p>
       MoveForPleasure wordt aangeboden zoals hij is. Voor zover de wet dat toelaat, zijn we niet aansprakelijk voor
       schade door het gebruik van de app, zoals letsel bij het bewegen of het verlies van gegevens door een storing.
@@ -105,24 +126,24 @@
       van onze kant.
     </p>
 
-    <h2>9. Van wie is wat?</h2>
+    <h2>10. Van wie is wat?</h2>
     <p>
       De app, de teksten, het logo en het ontwerp zijn van MoveForPleasure. Je mag ze niet kopiëren of verspreiden
       zonder toestemming. Wat jij invult (je beweging, je planning, je berichten) blijft van jou.
     </p>
 
-    <h2>10. Je gegevens</h2>
+    <h2>11. Je gegevens</h2>
     <p>
       Hoe we met je gegevens omgaan, lees je in de <a href="privacy.html">privacyverklaring</a>.
     </p>
 
-    <h2>11. Wijzigingen</h2>
+    <h2>12. Wijzigingen</h2>
     <p>
       Soms passen we deze voorwaarden aan, bijvoorbeeld bij nieuwe functies. Belangrijke wijzigingen melden we
       vooraf in de app. Gebruik je de app daarna verder, dan gelden de nieuwe voorwaarden.
     </p>
 
-    <h2>12. Belgisch recht</h2>
+    <h2>13. Belgisch recht</h2>
     <p>
       Op deze voorwaarden is het Belgisch recht van toepassing. Heb je een klacht? Laat het ons eerst weten via
       <a href="mailto:moveforpleasure@gmail.com">moveforpleasure@gmail.com</a>, dan zoeken we samen een oplossing.
@@ -133,8 +154,12 @@
 
   <footer class="voet">
     <div class="container voet-inhoud">
-      <span>© 2026 MoveForPleasure</span>
-      <nav aria-label="Voettekst"><a href="./">Home</a><a href="app/">De app</a><a href="privacy.html">Privacy</a></nav>
+      <a class="logo" href="./">
+        <img src="logo/mfp-logo-wit.svg" alt="" width="62" height="36">
+        <span>MoveForPleasure</span>
+      </a>
+      <nav aria-label="Voettekst"><a href="./">Samen bewegen</a><a href="app/">De app</a><a href="privacy.html">Privacy</a><a href="voorwaarden.html">Voorwaarden</a></nav>
+      <p>© 2026 MoveForPleasure</p>
     </div>
   </footer>
 </body>

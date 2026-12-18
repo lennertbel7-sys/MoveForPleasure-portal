@@ -1,0 +1,50 @@
+/* ============================================================
+   zon-overlay.css: zet de oude app-pagina (app-info.html), die
+   landing.css gebruikt, in de huisstijl "Zonnige sprong".
+   Laad dit bestand NA landing.css.
+   ============================================================ */
+:root {
+  --bg: #FFF4E8;
+  --bg-alt: #FFC93C;
+  --kaart: #FFFFFF;
+  --kaart-hover: #FFFBF4;
+  --rand: #1D1A2F;
+  --rand-sterk: #1D1A2F;
+  --tekst: #1D1A2F;
+  --tekst-zacht: #4A4560;
+  --tekst-gedempt: #6B6580;
+  --groen: #FF5A36;
+  --groen-donker: #E8461F;
+  --blauw: #00A6A6;
+  --rood: #D93636;
+  --verloop: #FF5A36;
+  --radius: 20px;
+  --schaduw: 5px 5px 0 #1D1A2F;
+}
+h1, h2, h3, .logo { font-family: "Bricolage Grotesque", Inter, system-ui, sans-serif; letter-spacing: -0.02em; }
+.verloop { -webkit-text-fill-color: var(--groen); background: none; font-style: italic; }
+.topbalk, .topbalk.gescrold { background: rgba(255, 244, 232, 0.92); border-bottom-color: transparent; }
+.topbalk.gescrold { box-shadow: 0 2px 0 #F0DFCB; }
+.gloed { display: none; }
+.btn { color: #fff; border: 2px solid #1D1A2F; border-radius: 999px; box-shadow: 4px 4px 0 #1D1A2F; }
+.btn:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 6px 6px 0 #1D1A2F; }
+.btn-rand { background: #fff; color: #1D1A2F; }
+.btn-rand:hover { background: #FFC93C; box-shadow: 6px 6px 0 #1D1A2F; }
+.pil { background: #fff; border: 2px solid #1D1A2F; color: #1D1A2F; transform: rotate(-1.5deg); }
+.functie, .stap, .prijs-kaart, .faq details { border-width: 2px; }
+.functie:hover { border-color: #1D1A2F; transform: translateY(-4px) rotate(-0.5deg); }
+.functie-icoon, .ik-rond { color: #FF5A36; background: #FFF4E8 !important; border-color: #1D1A2F !important; }
+.stap-nr, .lint { color: #fff; border: 2px solid #1D1A2F; }
+.sectie-alt { border-color: #1D1A2F; }
+.sectie-alt .bovenschrift { color: #1D1A2F; }
+.bovenschrift { color: #00A6A6; }
+.prijs-pro { background: #fff; box-shadow: 6px 6px 0 #1D1A2F; border-color: #1D1A2F; }
+.schakel.actief { background: #1D1A2F; color: #fff; }
+.cta-blok { background: #fff; border: 2px solid #1D1A2F; box-shadow: 8px 8px 0 #1D1A2F; }
+.formulier input[type="email"], .formulier select, .formulier textarea { background: #fff; color: #1D1A2F; border: 2px solid #1D1A2F; }
+.formulier select option { background: #fff; }
+.voet { background: #1D1A2F; color: #CFCBE0; border-top: 0; }
+.voet .logo, .voet .logo span { color: #fff; }
+.voet nav a { color: #CFCBE0; }
+.menu a.menu-app { color: #FF5A36 !important; }
+@media (max-width: 760px) { .menu { background: #FFF4E8; box-shadow: none; border-bottom: 2px solid #1D1A2F; } }
