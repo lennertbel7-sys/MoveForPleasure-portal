@@ -27,12 +27,12 @@ h1, h2, h3, .logo { font-family: "Bricolage Grotesque", Inter, system-ui, sans-s
 .topbalk.gescrold { box-shadow: 0 2px 0 #F0DFCB; }
 .gloed { display: none; }
 .btn { color: #fff; border: 2px solid #1D1A2F; border-radius: 999px; box-shadow: 4px 4px 0 #1D1A2F; }
-.btn:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 6px 6px 0 #1D1A2F; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #1D1A2F; }
 .btn-rand { background: #fff; color: #1D1A2F; }
 .btn-rand:hover { background: #FFC93C; box-shadow: 6px 6px 0 #1D1A2F; }
-.pil { background: #fff; border: 2px solid #1D1A2F; color: #1D1A2F; transform: rotate(-1.5deg); }
+.pil { background: #fff; border: 2px solid #1D1A2F; color: #1D1A2F; }
 .functie, .stap, .prijs-kaart, .faq details { border-width: 2px; }
-.functie:hover { border-color: #1D1A2F; transform: translateY(-4px) rotate(-0.5deg); }
+.functie:hover { border-color: #1D1A2F; transform: translateY(-4px); }
 .functie-icoon, .ik-rond { color: #FF5A36; background: #FFF4E8 !important; border-color: #1D1A2F !important; }
 .stap-nr, .lint { color: #fff; border: 2px solid #1D1A2F; }
 .sectie-alt { border-color: #1D1A2F; }
