@@ -166,7 +166,15 @@
             <p>Reserveer je plek. Zo weten we hoeveel mensen er komen en sturen we je de plek en een seintje op vrijdag.</p>
           </div>
 
-          <form id="samen-formulier" class="formulier" novalidate>
+          <div class="mail-inschrijving" id="mail-inschrijving">
+            <p style="font-weight:600;margin-bottom:14px;">Stuur ons een berichtje met je voornaam, en we houden een plekje voor je vrij. We laten je weten waar we afspreken.</p>
+            <a class="btn btn-groot btn-vol" href="mailto:moveforpleasure@gmail.com?subject=Ik%20kom%20naar%20de%20zaterdagsessies!&amp;body=Hoi!%20Ik%20wil%20graag%20meedoen.%0A%0AMijn%20voornaam%3A%20%0AIs%20er%20iets%20waar%20jullie%20rekening%20mee%20moeten%20houden%3F%20%0A">Ik kom! Stuur een mail</a>
+            <p style="font-size:0.9rem;color:var(--tekst-zacht);margin-top:12px;">Of mail rechtstreeks naar <a href="mailto:moveforpleasure@gmail.com">moveforpleasure@gmail.com</a>.</p>
+          </div>
+
+          <!-- Inschrijfformulier: staat uit tot de Supabase-tabel proefsessie_inschrijving bestaat.
+               Zet het aan door "hidden" hieronder weg te halen en de mail-inschrijving hierboven te verwijderen. -->
+          <form id="samen-formulier" class="formulier" novalidate hidden>
             <div class="veld">
               <label for="sb-naam">Voornaam</label>
               <input type="text" id="sb-naam" name="voornaam" required maxlength="60" autocomplete="given-name">

@@ -26,7 +26,9 @@ menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () =
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") zetMenu(false); });
 
 // ---------- Inschrijfformulier ----------
+// Staat uit (hidden) zolang de tabel nog niet bestaat; dan doet deze code niets.
 const formulier = document.getElementById("samen-formulier");
+if (formulier && !formulier.hidden) {
 const knop = document.getElementById("sb-knop");
 const melding = document.getElementById("sb-melding");
 const velden = {
@@ -124,3 +126,4 @@ formulier.addEventListener("submit", async (gebeurtenis) => {
     laden(false);
   }
 });
+}
