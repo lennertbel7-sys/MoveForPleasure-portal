@@ -44,7 +44,7 @@ h3 { font-size: 1.2rem; margin-bottom: 6px; }
   border: 2px solid var(--inkt); border-radius: 999px; padding: 12px 22px; cursor: pointer;
   box-shadow: 4px 4px 0 var(--inkt); transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
 }
-.btn:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 6px 6px 0 var(--inkt); background: var(--oranje-donker); }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--inkt); background: var(--oranje-donker); }
 .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--inkt); }
 .btn-klein { padding: 8px 18px; font-size: 0.92rem; box-shadow: 3px 3px 0 var(--inkt); }
 .btn-groot { padding: 15px 28px; font-size: 1.05rem; }
@@ -79,7 +79,7 @@ h3 { font-size: 1.2rem; margin-bottom: 6px; }
 @keyframes stuiter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
 @media (prefers-reduced-motion: reduce) { .vorm { animation: none !important; } .btn, .logo img { transition: none; } }
 
-.pil { display: inline-block; background: var(--wit); border: 2px solid var(--inkt); border-radius: 999px; padding: 6px 14px; font-size: 0.85rem; font-weight: 600; margin-bottom: 22px; transform: rotate(-1.5deg); }
+.pil { display: inline-block; background: var(--wit); border: 2px solid var(--inkt); border-radius: 999px; padding: 6px 14px; font-size: 0.85rem; font-weight: 600; margin-bottom: 22px; }
 .hero h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); font-weight: 800; max-width: 760px; margin-bottom: 22px; }
 .verloop { color: var(--oranje); font-style: italic; }
 .hero h1 .verloop { display: block; font-size: 0.62em; color: var(--inkt); font-style: normal; margin-top: 10px; }
@@ -88,8 +88,6 @@ h3 { font-size: 1.2rem; margin-bottom: 6px; }
 
 .feiten { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .feit { padding: 20px; background: var(--wit); border: 2px solid var(--inkt); border-radius: var(--radius); box-shadow: 4px 4px 0 var(--inkt); }
-.feit:nth-child(1) { transform: rotate(-1deg); }
-.feit:nth-child(3) { transform: rotate(1deg); }
 .feit strong { display: block; font-family: var(--titel); font-size: 1.25rem; margin-bottom: 2px; }
 .feit span { color: var(--tekst-zacht); font-size: 0.92rem; }
 
@@ -105,7 +103,7 @@ h3 { font-size: 1.2rem; margin-bottom: 6px; }
 
 .stappen { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .stap { padding: 28px; background: var(--wit); border: 2px solid var(--inkt); border-radius: var(--radius); transition: transform 0.2s; }
-.stap:hover { transform: translateY(-4px) rotate(-0.5deg); }
+.stap:hover { transform: translateY(-4px); }
 .stap p { color: var(--tekst-zacht); font-size: 0.97rem; }
 .stap-nr { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--oranje); color: #fff; font-family: var(--titel); font-weight: 800; font-size: 1.2rem; margin-bottom: 14px; border: 2px solid var(--inkt); }
 .stap:nth-child(2) .stap-nr { background: var(--petrol); }
@@ -113,7 +111,7 @@ h3 { font-size: 1.2rem; margin-bottom: 6px; }
 
 .weken { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .week { padding: 18px 20px; background: var(--wit); border: 2px solid var(--inkt); border-radius: var(--radius); transition: transform 0.2s, background 0.2s; }
-.week:hover { background: var(--geel); transform: rotate(-1deg); }
+.week:hover { background: var(--geel); transform:; }
 .week small { color: var(--oranje-donker); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.78rem; }
 .week p { font-weight: 600; margin-top: 4px; }
 .week:last-child { background: var(--oranje); color: #fff; }
